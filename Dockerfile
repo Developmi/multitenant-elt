@@ -49,7 +49,7 @@ FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0
 ARG SOURCE
 ARG REVISION
 ARG CREATED
-ARG VERSION="2.1.0"
+ARG VERSION="2.2.0"
 
 # Patch fixed Debian 13.8 CVE-2026-124851 (libzstd1) until upstream rebuilds
 # hadolint ignore=DL3008
