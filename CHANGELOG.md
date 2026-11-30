@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-11-29
+
+### Added
+
+- **Standalone Hardened Deployment Bundle (`deploy/`)**: Added `deploy/compose.prod.yaml`, `deploy/init.sql`, `deploy/run.sh`, and `deploy/systemd/multitenant-elt.{service,timer}` for ephemeral bare-metal and VPS execution without cloning the repository.
+- **Deterministic Make Toolchain**: Aligned `Makefile`, `tools/versions.mk`, and `tools/install.sh` with pinned, SHA-256 verified binaries (`trivy`, `cosign`, `syft`, `rekor-cli`, `vexctl`, `jq`, `yq`, `shellcheck`, `actionlint`, `zizmor`, `hadolint`, `uv`) and added `lint-shell`, `check-dockerignore`, `check-exceptions`, `scan-fs`, `scan-config`, `scan-base`, `scan-image`, and `tools-outdated`.
+
+### Security
+
+- **Supply Chain & Dependency Remediation**: Upgraded `opentelemetry-api` (`1.45.2`) and `setuptools` (`84.2.1`) in `uv.lock` (`uv audit` clean with 0 CVEs), patched `libzstd1` (`CVE-2026-124851`) on `python:3.12-slim` (Debian 13.8), and added H12-compliant `.trivyignore.yaml` for 13 unfixed upstream Debian 13.8 OS CVEs (`amd64` + `arm64`).
+- **CI/CD Pipeline Hardening**: Refactored workflows to `lint.yml`, `test.yml`, and `build.yml` on `ubuntu-24.04` with 40-char SHA-pinned actions, push-only SARIF uploads, digest-only GHCR publishing before `scan-image`, CycloneDX SBOM attestation, and post-push `cosign verify` / `cosign verify-attestation`.
+- **Container & Compose Hardening**: Enforced single-root `.env` resolution, `read_only: true` with `tmpfs` (`noexec,nosuid,nodev`), `@sha256:` digest pins, and OCI `licenses`/`version`/`authors` labels.
+
+### Changed
+
+- **Documentation & Hygiene**: Reconciled `README.md` dynamic `shields.io` badges, verified test (`548 passed, 1 skipped`) and dbt model (`28` staging / `36` total) counts, single-root `.env` setup instructions, and `.gitignore` exclusions.
+
 ## [2.1.0] - 2026-11-24
 
 ### Added
