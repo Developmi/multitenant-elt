@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# .dockerignore — deny-all + explicit allowlist (leak-proof build context)
+# .dockerignore - deny-all + explicit allowlist (leak-proof build context)
 #
 # Anything NOT allowlisted below is excluded from the build context, so the
 # image can never carry local secrets or client configs even if a future

@@ -1,28 +1,28 @@
-"""WU10 wipe-sim — docker-marked end-to-end gate for multi-tenancy-real.
+"""WU10 wipe-sim - docker-marked end-to-end gate for multi-tenancy-real.
 
 Spec G-S2 / design D10 / tasks obs #563 WU10. Runs ONLY when ``WIPE_SIM=1``
-(the normal suite stays at its baseline count — module-level skip otherwise).
+(the normal suite stays at its baseline count - module-level skip otherwise).
 Drives a fully ISOLATED compose project (``wipesim_mt``: own network, own
 volume, own service/container names, image rebuilt from the repo Dockerfile
 with ``--no-cache``) and asserts the runtime scenarios that no offline
 substitute can prove (spec A/B/C/D/G + NFR-4):
 
-* A-S1/A-S2/A-S3 — synthetic dlt loads (replace) land only in the client's own
+* A-S1/A-S2/A-S3 - synthetic dlt loads (replace) land only in the client's own
   ``raw_<conn>_<client>`` namespace; a cross-tenant re-run leaves the other
   tenant byte-identical; a same-tenant re-run is idempotent.
-* A-S4 + D-S1/D-S2 — init 02 v2: with the env-gate OFF no ``metabase_reader``
+* A-S4 + D-S1/D-S2 - init 02 v2: with the env-gate OFF no ``metabase_reader``
   role exists; re-running with ON creates role + catch-up USAGE/SELECT grants +
   global default privileges idempotently; the reader can SELECT tenant objects
   but cannot INSERT/TRUNCATE them.
-* B-S1/B-S3 — per-client ``dbt run`` (real pipeline.sh select via
+* B-S1/B-S3 - per-client ``dbt run`` (real pipeline.sh select via
   ``pipeline_plan``) builds ONLY ``client_acme`` / ``client_nike`` and each
   staging model reads its own raw namespace.
-* B-S2/B-R5 — ``DROP SCHEMA client_nike CASCADE`` (plus raw drop) removes nike
+* B-S2/B-R5 - ``DROP SCHEMA client_nike CASCADE`` (plus raw drop) removes nike
   and leaves acme intact and queryable.
-* C-S1 — shared monitoring chain stays client-partitioned in staging/public.
-* G-S1 — an active client with zero enabled connectors creates no raw schema
+* C-S1 - shared monitoring chain stays client-partitioned in staging/public.
+* G-S1 - an active client with zero enabled connectors creates no raw schema
   and nothing fails (chain-only dbt run).
-* NFR-4 — catalog benchmark: exact schema set for 2 clients x 3 overlapping
+* NFR-4 - catalog benchmark: exact schema set for 2 clients x 3 overlapping
   connectors; no legacy shared ``raw_*`` appears.
 * freeze-regression DB gate (design D8): ``check_table_via_db`` with
   ``client_id`` resolves ``raw_instagram_acme`` and reports real freeze state.
@@ -30,16 +30,16 @@ substitute can prove (spec A/B/C/D/G + NFR-4):
   exercised on the real sim postgres through its own replica of the connector
   glue (archive_synthetic.py) fed by the same corrida fixtures that seed the
   live tables (seed_synthetic.py):
-  * CATCH-S1/ARC-S2/S2b — a simulated mid-archive crash leaves a subset of
+  * CATCH-S1/ARC-S2/S2b - a simulated mid-archive crash leaves a subset of
     natural keys archived; the full retry completes the missing follower keys
     and does NOT duplicate totals/child rows (DO NOTHING keeps ``captured_at``).
-  * ARC-S3 — corrida K archives window W; corrida K+1 replaces the live
+  * ARC-S3 - corrida K archives window W; corrida K+1 replaces the live
     tables without W: W is evicted from ``insights_totals`` yet survives in
     ``insights_totals_history`` with its original ``captured_at``.
-  * TEN-S1 — acme + nike IG/TikTok archive rows land only in each tenant's own
+  * TEN-S1 - acme + nike IG/TikTok archive rows land only in each tenant's own
     ``raw_instagram_<c>``/``raw_tiktok_organic_<c>``; nike's replace+archive
     re-run leaves acme's archive tables byte-identical (NFR-4-type assert).
-  * TEN-S2 — tables created AFTER the RBAC gate is enabled are SELECTable by
+  * TEN-S2 - tables created AFTER the RBAC gate is enabled are SELECTable by
     ``metabase_reader`` without re-running init 02 (global default privileges,
     design gate G3 evidence).
   * cp_nfr4 catalog extends by the four ``_history``-hosting raw schemas
@@ -47,7 +47,7 @@ substitute can prove (spec A/B/C/D/G + NFR-4):
 * SDD-E organic gate (WU-E4, spec E VER-R1/ORG/NOM-E/HIG): after the acme
   archive story the isolated stack runs REAL ``dbt run`` (organic staging +
   3 ``organic_*`` marts), the repo's first automated ``dbt test``, and ``dbt
-  ls`` over acme — asserting ORG-S1..S7 (evicted window from history, no daily
+  ls`` over acme - asserting ORG-S1..S7 (evicted window from history, no daily
   fan-out, gated NULL, follower>30d COALESCE, history-only reach NULL, TT
   multi-day, duplicate-key guard), NOM-E-S1 (4 ``_history`` sources resolve),
   NOM-E-S2 (breakdowns source unconsumed) and HIG-S1 (no real client id).
@@ -300,7 +300,7 @@ ORGANIC_MART_STAGING: tuple[str, ...] = (
 
 
 def fingerprint_archive(client: str, conn: str, table: str) -> str:
-    """(count, md5) over a ``_history`` table's rows text-sorted — byte-identity
+    """(count, md5) over a ``_history`` table's rows text-sorted - byte-identity
     fingerprint for the TEN-S1 cross-tenant re-run assert (NFR-4 type)."""
     return psql(
         "SELECT count(*)::text || ':' || "
@@ -319,7 +319,7 @@ def archive_fingerprints(client: str) -> dict[str, str]:
 
 def captured_at_epoch(client: str, conn: str, table: str) -> str:
     """Single run timestamp of a ``_history`` table (min epoch; every row of one
-    archive run shares it — ARC-R3). Schema = ``raw_<conn>_<client>``."""
+    archive run shares it - ARC-R3). Schema = ``raw_<conn>_<client>``."""
     return psql(
         f"SELECT min(extract(epoch from captured_at))::text FROM raw_{conn}_{client}.{table}"
     )
@@ -531,7 +531,7 @@ def cp_b_s2_teardown() -> None:
 
 
 def cp_g_s1() -> None:
-    """G-S1: zero-connector client (zeta) — chain-only dbt run, no raw schemas."""
+    """G-S1: zero-connector client (zeta) - chain-only dbt run, no raw schemas."""
     # pipeline.sh runs the monitoring chain even for a zero-connector client.
     run_dbt(
         "zeta",
@@ -596,7 +596,7 @@ def cp_archive_acme() -> dict[str, str]:
     1. ``--skip-follower`` simulates a mid-archive crash (CATCH-S1 subset):
        totals + child natural keys archived, follower keys missing.
     2. full retry completes the follower keys and does NOT duplicate totals or
-       child rows — the original ``captured_at`` is preserved (DO NOTHING).
+       child rows - the original ``captured_at`` is preserved (DO NOTHING).
     3. corrida K+1 replaces the live tables without window W (ARC-S3): W is
        absent from ``insights_totals`` yet still present in the archive with
        its first-run timestamp; child rows dedupe (ARC-S2b).
@@ -719,7 +719,7 @@ def cp_archive_nike_ten(acme_before: dict[str, str]) -> None:
 
     The nike ``_history`` tables are created for the first time HERE, i.e. after
     cp_d_gate_off_on enabled ``metabase_reader`` and set the GLOBAL default
-    privileges — so their SELECT coverage can only come from the ADP (design
+    privileges - so their SELECT coverage can only come from the ADP (design
     gate G3), never from the init catch-up. TEN-S2 asserts the reader can SELECT
     them without re-running init 02. TEN-S1 then re-runs nike (replace + archive
     at corrida K+1) and asserts acme's archive tables stay byte-identical and
@@ -771,7 +771,7 @@ def cp_organic_marts() -> None:
     ``dbt test`` execution, on real dbt run + test + ls over acme.
 
     Invoked after ``cp_archive_acme`` (acme live @ corrida K+1 + full history)
-    and before ``cp_nfr4`` (dbt adds only ``client_acme`` objects — the catalog
+    and before ``cp_nfr4`` (dbt adds only ``client_acme`` objects - the catalog
     assert stays safe; nike ``_history`` tables do not exist yet, so the
     TEN-S2 order is untouched). Runs the organic plan for acme and asserts the
     offline-unprovable spec-E scenarios: ORG-S1..S7 (window/unique outcomes),
@@ -787,7 +787,7 @@ def cp_organic_marts() -> None:
     )
     # The wipe-sim seeds ONLY the archive-connector raw surfaces; build_plan
     # also lists the IG media / TT videos staging models (and the monitoring
-    # chain), whose raw parents the sim never seeds — running them here would
+    # chain), whose raw parents the sim never seeds - running them here would
     # fail on missing relations. The organic marts' ancestors are exactly
     # ORGANIC_MART_STAGING (the views over the seeded tables); selecting them
     # explicitly avoids dbt run-select ancestor ambiguity (design D4). The
@@ -799,12 +799,12 @@ def cp_organic_marts() -> None:
     marts_select = " ".join(marts)
 
     # VER-S1: real dbt run (staging views + organic marts) then explicit dbt
-    # test on the three marts — green unique/not_null/accepted_values.
+    # test on the three marts - green unique/not_null/accepted_values.
     run_dbt("acme", select, "organic", command="run")
     run_dbt("acme", marts_select, "organic_test", command="test")
 
     # ORG-S1/ORG-S3: window W (>90d, evicted from live at K+1) is served from
-    # insights_totals_history — common metrics from history (acme bias 1000 ->
+    # insights_totals_history - common metrics from history (acme bias 1000 ->
     # views 1000), window_label 'archived', gated metrics NULL (never
     # fabricated from history).
     w = psql_rows(
@@ -830,7 +830,7 @@ def cp_organic_marts() -> None:
     )
     assert cur == ["1001"], f"ORG-S3 current-window gated answer: {cur}"
 
-    # ORG-S4: acme 2026-08-05 — the K+1 live row carries the NULL no-data
+    # ORG-S4: acme 2026-08-05 - the K+1 live row carries the NULL no-data
     # follower marker (reach present) while history holds the corrida-K value
     # (bias*10+5 = 10005); the mart must read the archived value, never 0,
     # never NULL-shadowed.
@@ -886,7 +886,7 @@ def cp_organic_marts() -> None:
         assert source_id in ls_out, f"NOM-E-S1: {source_id} absent from dbt ls:\n{ls_out}"
 
     # NOM-E-S2: the breakdowns child source is registered-but-unconsumed in v1
-    # — no model under models/ may select it (offline twin of the test_archiver
+    # - no model under models/ may select it (offline twin of the test_archiver
     # guard, asserted here against the mounted repo tree).
     models_dir = Path(__file__).resolve().parent.parent / "src" / "dbt_project" / "models"
     breakdowns_select = "source('raw_instagram', 'insights_totals__breakdowns_history')"
@@ -912,7 +912,7 @@ def cp_organic_marts() -> None:
         hits = [str(p) for p in e_files if real_id in p.read_text(encoding="utf-8")]
         assert hits == [], f"HIG-S1: real client id present in wipe-sim surface: {hits}"
 
-    # ORG-S7 (negative): the grain guard is real — a seeded duplicate window
+    # ORG-S7 (negative): the grain guard is real - a seeded duplicate window
     # key makes the totals unique test FAIL; deleting the row re-greens it.
     psql(
         "INSERT INTO client_acme.organic_instagram_totals "
@@ -927,7 +927,7 @@ def cp_organic_marts() -> None:
 
 def cp_nightly_test_gate() -> None:
     """SDD-F WU5 (NGT-R2/R3, design D6/D7): real dbt test over the nightly
-    acme select union — the first whole-nightly test-closure proof on the sim.
+    acme select union - the first whole-nightly test-closure proof on the sim.
 
     Invoked after ``cp_organic_marts`` (NOT after ``cp_b_s1_b_s3``): the IG/TT
     raw surfaces and organic marts exist only after the D-era archive
@@ -1081,7 +1081,7 @@ def test_wipe_sim_end_to_end(sim_stack) -> None:
     cp_archive_live_seed_k()
     acme_archive = cp_archive_acme()
     # E WU-E4: organic gate runs real dbt run + test + ls between acme's full
-    # archive state (live @ K+1 + complete _history) and the catalog assert —
+    # archive state (live @ K+1 + complete _history) and the catalog assert -
     # dbt adds only client_acme objects, so cp_nfr4's schema set is unchanged.
     cp_organic_marts()
     cp_nightly_test_gate()

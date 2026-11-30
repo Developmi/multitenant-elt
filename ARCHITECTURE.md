@@ -18,14 +18,14 @@ The system follows an **ELT** pattern (Extract → Load → Transform): raw data
 ┌─────────────────────────────────────────────────────────────────────┐
 │                    POSTGRESQL - DATA WAREHOUSE  (agency_dw)          │
 │                                                                     │
-│  Raw silos — one raw_<connector>_<client_id> per client × enabled   │
+│  Raw silos - one raw_<connector>_<client_id> per client × enabled   │
 │  connector (created on first load by dlt):                          │
 │    raw_meta_acme · raw_google_acme · raw_meta_nike · raw_tiktok_nike│
 │  Legacy shared raw_* (raw_meta, raw_google, …) stays intact but is  │
 │  no longer written (fresh-start topology, spec G-R1)                │
 │                                                                     │
-│  dbt outputs per client — client_acme · client_nike · client_<id>   │
-│  Shared observability — staging + public (pipeline_runs chain)      │
+│  dbt outputs per client - client_acme · client_nike · client_<id>   │
+│  Shared observability - staging + public (pipeline_runs chain)      │
 └────────────┬───────────────────────────────────────────────────────┘
              │ dbt: one run per client (--vars client_id, pipeline.sh)
              ▼
@@ -71,12 +71,12 @@ make setup-networks
 Metabase is a member of **both** networks: its compose file
 (`services/metabase/compose.yaml`) attaches it to `agency_internal_net` so it
 can reach `agency_postgres`, and to `agency_analytics_net` as the front net. It
-therefore shares a bridge with the Pipeline Worker — the v1 claim that
+therefore shares a bridge with the Pipeline Worker - the v1 claim that
 "Metabase cannot see or reach the pipeline worker" is **not** guaranteed by the
 current compose topology. Real defense-in-depth for a Metabase compromise is:
 
 1. **Least-privilege DB credentials**: Metabase connects with the dedicated
-   read-only role `metabase_reader` (opt-in, OFF by default — see *Postgres
+   read-only role `metabase_reader` (opt-in, OFF by default - see *Postgres
    Users and Access*), never with the operational `agency_admin`.
 2. **Pipeline Worker keeps its secrets**: API tokens live in its own
    environment; the container runs no server and exposes no ports to other
@@ -92,7 +92,7 @@ Multi-tenancy follows a bridge/silo-by-layer topology (`multi-tenancy-real`):
 
 - **Ingest = silo per client.** Each (active client × enabled connector) loads
   into its own raw namespace `raw_<connector>_<client_id>`; dlt full `replace`
-  per tenant is the isolation boundary — no row ever lands in another tenant's
+  per tenant is the isolation boundary - no row ever lands in another tenant's
   schema and no `client_id` query filter is relied on. Staging models read only
   their own tenant's raw namespace (sources.yml jinja routing, M1).
 - **Transform = pooled code, per-client output.** dbt runs once per client
@@ -250,7 +250,7 @@ intermediate, marts) have no schema config and land in
 in their `config()` and pass through unchanged (`stg_public__*` and
 `int_pipeline_daily_summary` → `staging`; `pipeline_monitoring` → `public`). A
 run without `--vars` resolves the dbt_project.yml default `client_id: "default"`
-→ `client_default` (fail-fast — never a shared schema). Raw source schemas are
+→ `client_default` (fail-fast - never a shared schema). Raw source schemas are
 jinja-rendered from the same `var('client_id')` in sources.yml (M1), so every
 `stg_*` reads its own tenant's `raw_<connector>_<client_id>`.
 
@@ -327,14 +327,14 @@ check_container() {
 
 ## Postgres Users and Access
 
-Access is created by the **codified, idempotent init bootstrap** — there is no
+Access is created by the **codified, idempotent init bootstrap** - there is no
 manual SQL to run. The Postgres entrypoint executes the scripts in
 `services/db/init/` on the first start of an empty volume, in lexicographic
 order:
 
-1. `01-create-pipeline-tables.sql` — monitoring tables `public.pipeline_runs`
+1. `01-create-pipeline-tables.sql` - monitoring tables `public.pipeline_runs`
    and `public.pipeline_run_steps` (+ indexes).
-2. `02-bootstrap-rbac.sh` — shared `staging` schema + **opt-in** Metabase
+2. `02-bootstrap-rbac.sh` - shared `staging` schema + **opt-in** Metabase
    reader grants; re-runnable (idempotent, exit 0).
 
 **Operational honesty (A-S4):** `agency_admin` (env `POSTGRES_USER`) is the ONLY
@@ -346,12 +346,12 @@ boundary and no `client_id` query filter is relied on for access control.
 
 | Role | Permissions | Used By | Created By |
 |---|---|---|---|
-| `agency_admin` (env `POSTGRES_USER`) | Superuser / object owner — sole operational writer | dlt, dbt, administration | postgres image (env) |
+| `agency_admin` (env `POSTGRES_USER`) | Superuser / object owner - sole operational writer | dlt, dbt, administration | postgres image (env) |
 | `metabase_reader` | **OPT-IN** (default OFF): LOGIN + USAGE/SELECT over non-system schemas | Metabase | init `02-bootstrap-rbac.sh`, only when `METABASE_READER_ENABLED=true` |
 
 `02-bootstrap-rbac.sh` (v2): (1) creates the shared `staging` schema
 (`IF NOT EXISTS`); (2) honors the strict boolean gate `METABASE_READER_ENABLED`
-— OFF by default, and any value other than the exact string `true` means OFF:
+- OFF by default, and any value other than the exact string `true` means OFF:
 no `metabase_reader` role and no grants exist (scenario D-S1); (3) when ON,
 creates/syncs the role from `METABASE_READER_PASSWORD` (must match Metabase's
 `MB_DB_PASS`), runs a catch-up `GRANT USAGE` / `GRANT SELECT ON ALL TABLES`
@@ -359,7 +359,7 @@ over every non-system schema enumerated from `information_schema.schemata`
 (covers tenant schemas created before the enable), and applies **global**
 `ALTER DEFAULT PRIVILEGES FOR ROLE agency_admin` (PG16, no `IN SCHEMA`) so
 objects created later by dlt/dbt stay readable without manual GRANT. Raw and
-client schemas are NOT pre-created by init — dlt and dbt create them on first
+client schemas are NOT pre-created by init - dlt and dbt create them on first
 load/build (create-on-first-load); init only guarantees future readability via
 default privileges (spec D-R2).
 
@@ -379,14 +379,14 @@ credentials.
 ### Post-wipe recovery cycle (resilience, spec B)
 
 The whole Docker state is disposable: `down -v` removes the `pgdata` volume and the
-next start regenerates everything — zero manual SQL (NFR1):
+next start regenerates everything - zero manual SQL (NFR1):
 
 ```bash
 # 1) Destroy the whole Docker state
 docker compose -f services/db/compose.yaml down -v        # removes the pgdata volume
 docker compose -f services/pipeline/compose.yaml down     # stops the dbt/dlt worker
 
-# 2) Rebuild from source (local image, root Dockerfile — never trust cached images, D1)
+# 2) Rebuild from source (local image, root Dockerfile - never trust cached images, D1)
 docker compose -f services/db/compose.yaml up -d          # init 01+02 run on the empty volume
 docker compose -f services/pipeline/compose.yaml up -d --build   # image rebuilt
 

@@ -241,7 +241,7 @@ class TestClientContract:
 
 
 def _client_with(connectors, active=True):
-    """Minimal client dict — validate_client reads only ``active`` + ``connectors``."""
+    """Minimal client dict - validate_client reads only ``active`` + ``connectors``."""
     client = {"connectors": connectors}
     if active is not None:
         client["active"] = active

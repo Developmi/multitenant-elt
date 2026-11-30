@@ -14,7 +14,8 @@ venv/
 env/
 
 # IDE
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 .idea/
 *.swp
 *.swo
@@ -27,21 +28,31 @@ Thumbs.db
 # Environment (keep .env.example, ignore .env and backups)
 .env
 .env.*
+*.env
 .env.backup*
 !.env.example
+!*.env.example
+.envrc
 
 
-# Client configs — real client YAMLs are local-only and must never be staged;
+# Client configs - real client YAMLs are local-only and must never be staged;
 # the repo tracks only the sample clients (_template/acme/nike).
 clients/*.yml
 
 # Secrets / credentials
 *.pem
 *.key
+*.pub
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
 *.p12
 *.pfx
 *.crt
 cosign.key
+age/keys.txt
+*.sops.*
 
 # Docker / infra
 pgdata/
@@ -81,11 +92,12 @@ graphify-out/
 .direnv/
 clients/secrets/
 
-# Supply chain (SBOM / attestations)
+# Supply chain (SBOM / attestations / SARIF)
 sbom.*.json
 *.attestation
+sarif/
 
-# Package management — uv.lock is intentionally TRACKED (reproducible
+# Package management - uv.lock is intentionally TRACKED (reproducible
 # `uv sync --frozen`; CI and the Dockerfile depend on it).
 
 # Logs / temp

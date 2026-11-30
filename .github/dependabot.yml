@@ -3,7 +3,7 @@
 #
 # Base shape mirrors Developmi/caddy-waf-ui (verified 2026-09-04). All updated
 # dependencies are PUBLIC (Docker Hub, ghcr.io/astral-sh, GitHub Actions), so no
-# `registries:` credentials block is needed — zero stored secrets (N1).
+# `registries:` credentials block is needed - zero stored secrets (N1).
 # Base images are digest-pinned in the Dockerfile; dependabot keeps the digests
 # current. `cooldown: default-days: 7` is supported for pip, docker and
 # github-actions (GitHub docs, cooldown option table) and, together with the
@@ -12,7 +12,7 @@
 version: 2
 updates:
   # Python deps: pyproject.toml + tracked uv.lock (reproducible `uv sync --frozen`).
-  - package-ecosystem: "pip"
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -22,8 +22,7 @@ updates:
     commit-message:
       prefix: "chore(deps):"
     groups:
-      python-minor-patch:
-        applies-to: version-updates
+      uv-minor-patch:
         update-types:
           - "minor"
           - "patch"
@@ -44,7 +43,18 @@ updates:
       - dependency-name: "python"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
-  # GitHub Actions (SHA-pinned with `# vX.Y.Z` comments — dependabot bumps SHA+comment).
+  # Docker Compose images (services/*/compose.yaml, deploy/compose.prod.yaml).
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps):"
+
+  # GitHub Actions (SHA-pinned with `# vX.Y.Z` comments - dependabot bumps SHA+comment).
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

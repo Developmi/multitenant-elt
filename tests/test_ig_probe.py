@@ -1,6 +1,6 @@
 """Tests for the read-only Instagram insights probe (spec IG4, design D8).
 
-The module under test (``agency_analytics.ig_probe``) does not exist yet — this
+The module under test (``agency_analytics.ig_probe``) does not exist yet - this
 file is written FIRST so the suite fails (RED) until it lands.
 
 The probe core is pure: every test injects a fake ``fetch(url, params) -> dict``
@@ -275,7 +275,7 @@ def test_probe_core_confirmed_days_follows_cliff():
 
 def test_probe_core_empty_dataset_is_not_zero():
     """IG3-R2: an empty ``data: []`` current window yields None for every
-    metric in that window — no fabricated 0 anywhere in the report."""
+    metric in that window - no fabricated 0 anywhere in the report."""
     fetch = api_fetch(tv_empty_at=frozenset({0}))
     report = probe_core("ig_biz_1", "tok", fetch, NOW)
 
@@ -301,7 +301,7 @@ def test_probe_core_real_zero_is_preserved():
 
 def test_probe_core_null_value_is_empty_not_zero():
     """A total_value entry that exists but carries ``value: null`` records
-    absence (state empty, per-window None) — never a fabricated 0. This is the
+    absence (state empty, per-window None) - never a fabricated 0. This is the
     live shape seen for gated follows_and_unfollows without its breakdown."""
     fetch = api_fetch(null_metrics=frozenset({"follows_and_unfollows"}))
     report = probe_core("ig_biz_1", "tok", fetch, NOW)
@@ -519,7 +519,7 @@ def test_main_missing_token_is_non_fatal(capsys, tmp_path, monkeypatch):
 
 
 def test_main_runtime_api_error_is_non_fatal(capsys, tmp_path, monkeypatch):
-    """A transport/API abort mid-run is reported as status error with exit 4 —
+    """A transport/API abort mid-run is reported as status error with exit 4 -
     the probe never breaks the pipeline (IG4-R3)."""
     _write_client_yaml(tmp_path)
     monkeypatch.setenv("IG_TOKEN_TEST", "tok")

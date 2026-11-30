@@ -1,6 +1,6 @@
 """Tests for the pure pipeline plan/status module (spec A1/A3/A4, design D1/D7).
 
-The module under test must not yet exist — this file is written FIRST so the
+The module under test must not yet exist - this file is written FIRST so the
 suite fails (RED) until ``src/agency_analytics/pipeline_plan.py`` lands.
 """
 
@@ -57,7 +57,7 @@ def test_connector_models_have_no_dead_public_case():
 
 
 def test_connector_models_are_staging_only():
-    """Every mapped model belongs to the staging whitelist — never raw/public/marts."""
+    """Every mapped model belongs to the staging whitelist - never raw/public/marts."""
     for connector, models in CONNECTOR_MODELS.items():
         assert connector
         assert len(models) >= 1

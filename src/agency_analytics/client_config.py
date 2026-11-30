@@ -1,4 +1,4 @@
-"""Client configuration and derived naming — shared pure helper (design D6).
+"""Client configuration and derived naming - shared pure helper (design D6).
 
 Single source of truth (spec E-R2) for per-client file resolution and the
 derived dataset/schema names consumed by the connector mains, dbt sources and
@@ -6,7 +6,7 @@ regression checks. Pure module: no ``dlt`` import and no side effects beyond
 reading the client YAML through the resolved path.
 
 Derived-name contract (NFR-2 deterministic; E-R1 keeps the YAML contract
-unchanged — ``schema: client_<id>`` stays the dbt output schema):
+unchanged - ``schema: client_<id>`` stays the dbt output schema):
 
 * tenant raw dataset   : ``raw_<connector>_<client_id>``  (dlt ``dataset_name``)
 * default-scope raw    : ``raw_<connector>`` when ``client_id`` is ``None``
@@ -320,7 +320,7 @@ def missing_envs(
     source of truth, D2) and reports each name that ``environ.get(name)``
     treats as unset (absent or empty value). ``environ=None`` reads
     ``os.environ``; an injected mapping keeps the helper deterministic for
-    unit tests. Pure: no I/O, no SystemExit — the callers print and exit.
+    unit tests. Pure: no I/O, no SystemExit - the callers print and exit.
     """
     contract = CONNECTOR_CONTRACT.get(connector)
     if contract is None:

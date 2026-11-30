@@ -1,0 +1,173 @@
+# Accepted-risk register for unfixed upstream Debian 13.8 OS CVEs in python:3.12-slim.
+# Validated by `make check-exceptions` (30-day max expiry window, H12 policy).
+# Python application dependencies in uv.lock have 0 CVEs.
+vulnerabilities:
+  - id: CVE-2025-69720
+    purls:
+      - pkg:deb/debian/libncursesw6@6.5%2B20250216-2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libncursesw6@6.5%2B20250216-2?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libtinfo6@6.5%2B20250216-2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libtinfo6@6.5%2B20250216-2?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/ncurses-base@6.5%2B20250216-2?arch=all&distro=debian-13.8
+      - pkg:deb/debian/ncurses-bin@6.5%2B20250216-2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/ncurses-bin@6.5%2B20250216-2?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; interactive ncurses not used by headless ELT CLI. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-69720"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-107494
+    purls:
+      - pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available yet; track base image digest bumps. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-107494"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-124709
+    purls:
+      - pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available yet; track base image digest bumps. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-124709"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-119373
+    purls:
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119373"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-119374
+    purls:
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119374"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-119379
+    purls:
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119379"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-16742
+    purls:
+      - pkg:deb/debian/libsystemd0@257.13-1~deb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsystemd0@257.13-1~deb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libudev1@257.13-1~deb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libudev1@257.13-1~deb13u1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; container runs without systemd PID 1. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-16742"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-54369
+    purls:
+      - pkg:deb/debian/libacl1@2.3.2-2%2Bb1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libacl1@2.3.2-2%2Bb1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; track base image digest bumps. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-54369"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-76642
+    purls:
+      - pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; util-linux/mount CLI tools not invoked by pipeline. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-76642"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-78408
+    purls:
+      - pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke nsenter. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78408"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-78409
+    purls:
+      - pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke mount. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78409"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-78410
+    purls:
+      - pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/bsdutils@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libblkid1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/liblastlog2-2@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libmount1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsmartcols1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libuuid1@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/login@4.16.0-2%2Breally2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8&epoch=1
+      - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke mount. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78410"
+    expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-9538
+    purls:
+      - pkg:deb/debian/perl-base@5.40.1-6%2Bdeb13u1?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/perl-base@5.40.1-6%2Bdeb13u1?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; perl-base is not invoked by Python ELT runtime. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-9538"
+    expired_at: 2026-12-29T00:00:00Z

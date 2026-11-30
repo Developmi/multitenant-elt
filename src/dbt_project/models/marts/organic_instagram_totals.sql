@@ -1,7 +1,7 @@
 {{ config(tags=['marts', var('client_id')]) }}
 
 /*
-    organic_instagram_totals — window-grain IG totals mart (ORG-R1).
+    organic_instagram_totals - window-grain IG totals mart (ORG-R1).
 
     Consumer contract:
     * Grain: one row per totals window (client_id, date_start, date_end) plus a
@@ -16,7 +16,7 @@
       live row), 'archived' when only history holds the window.
     * The 9 common metrics COALESCE(live, history). The 2 gated metrics
       (follows_and_unfollows, profile_links_taps) are served only for the
-      current window (max date_end) and are NULL elsewhere — gated values are
+      current window (max date_end) and are NULL elsewhere - gated values are
       never fabricated from archived history (ORG-S3).
 */
 with live as (

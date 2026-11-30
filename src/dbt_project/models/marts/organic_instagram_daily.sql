@@ -1,12 +1,12 @@
 {{ config(tags=['marts', var('client_id')]) }}
 
 /*
-    organic_instagram_daily — daily IG reach/follower mart (ORG-R2).
+    organic_instagram_daily - daily IG reach/follower mart (ORG-R2).
 
     Consumer contract:
     * Grain: one row per (client_id, report_date); a row exists when EITHER
       source holds the date.
-    * Content: the live daily set (stg_instagram__insights_daily — reach for
+    * Content: the live daily set (stg_instagram__insights_daily - reach for
       <=729d, follower only inside the 30d live horizon) merged FULL OUTER
       with the append-only follower archive
       (raw_instagram.follower_count_history) on report_date.

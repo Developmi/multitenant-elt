@@ -71,7 +71,7 @@ cmd_bootstrap() {
     echo "==> Waiting for agency_postgres and agency_pipeline to be healthy..."
     for c in agency_postgres agency_pipeline; do
         ok=""
-        for i in $(seq 1 60); do
+        for _ in $(seq 1 60); do
             s="$(docker inspect --format='{{.State.Health.Status}}' "$c" 2>/dev/null || echo missing)"
             if [ "$s" = "healthy" ]; then ok=1; break; fi
             sleep 2
@@ -82,7 +82,8 @@ cmd_bootstrap() {
 
     echo "==> Running dbt monitoring chain bootstrap..."
     chain="$(docker exec -w /app/src agency_pipeline python3 -c 'from agency_analytics.pipeline_plan import MONITORING_CHAIN; print(" ".join(MONITORING_CHAIN))')" || exit 1
-    docker exec -w /app/src/dbt_project agency_pipeline dbt build --select $chain --profiles-dir .
+    read -ra chain_arr <<< "$chain"
+    docker exec -w /app/src/dbt_project agency_pipeline dbt build --select "${chain_arr[@]}" --profiles-dir .
     echo "==> Bootstrap completed successfully."
 }
 

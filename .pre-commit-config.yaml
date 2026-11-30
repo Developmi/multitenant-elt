@@ -1,5 +1,5 @@
 ---
-# Pre-commit hooks — Developmi engineering standard, Python-adapted.
+# Pre-commit hooks - Developmi engineering standard, Python-adapted.
 #
 # LOCAL-ONLY dev convenience (spec CI-5.2): CI-1/CI-2 run the same tools
 # directly and never depend on pre-commit. Hook-managed environments
@@ -12,7 +12,7 @@
 # Python pins mirror the project: ruff = pyproject dev group (`ruff>=0.15.22`);
 # the pre-commit-hooks file-hygiene repo is intentionally omitted (its
 # trailing-whitespace/end-of-file fixers would churn the whole tree in a change
-# whose spec forbids unrelated diffs — documented follow-up).
+# whose spec forbids unrelated diffs - documented follow-up).
 repos:
   # Detect secrets against a committed baseline. The baseline is pre-generated
   # over the TRACKED file set only (see .secrets.baseline), so local .env files
@@ -28,7 +28,7 @@ repos:
             .secrets.baseline
           )$
 
-  # Secret-leak scanning (gitleaks) — human-error safety net.
+  # Secret-leak scanning (gitleaks) - human-error safety net.
   # Pinned to v8.23.3: gitleaks v8.24+ requires a license for organization
   # domains (the committer email domain). This repo is public/open-source, so
   # contributors must be able to run the hook without a license.

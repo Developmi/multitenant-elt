@@ -1,4 +1,4 @@
-"""Instagram connector tests — daily/totals split (spec IG1-IG3, design D1-D7).
+"""Instagram connector tests - daily/totals split (spec IG1-IG3, design D1-D7).
 
 RED-first rewrite (apply WU2, tasks 2.1-2.7). The pre-fix tests asserted the
 frozen fan-out behavior (``test_insights_success``, dual-format merge/empty):
@@ -16,7 +16,7 @@ corrected resources:
   absence, never 0 (IG3-R2, Scenario 2.4); gated metrics only >= 100 followers
   (IG3-R1, Scenario 3.2).
 
-Every API interaction is mocked with a scripted fake ``requests.get`` — no
+Every API interaction is mocked with a scripted fake ``requests.get`` - no
 live call, no DB write. ``now`` is frozen (a datetime subclass) so window
 boundaries are deterministic (frozen-now pattern, design NFR-2).
 """
@@ -181,7 +181,7 @@ def _daily_fake(*, record: list | None = None) -> Callable:
 
 def test_insights_daily_multi_window_multi_date_no_fanout(monkeypatch):
     """IG1 Scenario 1.1: rows equal the union of per-window reach dates, each
-    with its own value — no scalar repeats across rows (no fan-out, IG1-R2)."""
+    with its own value - no scalar repeats across rows (no fan-out, IG1-R2)."""
     _freeze_now(monkeypatch)
     record: list[dict[str, Any]] = []
     monkeypatch.setattr(f"{MODULE}.requests.get", _daily_fake(record=record))
@@ -403,7 +403,7 @@ def _totals_fake(
 
 def test_insights_totals_one_row_per_window(monkeypatch):
     """IG2 Scenario 2.1: one deterministic row per window (date_start/date_end)
-    carrying that window's own total_value metrics — no daily expansion."""
+    carrying that window's own total_value metrics - no daily expansion."""
     _freeze_now(monkeypatch)
     record: list[dict[str, Any]] = []
     monkeypatch.setattr(f"{MODULE}.requests.get", _totals_fake(record=record))
@@ -437,7 +437,7 @@ def test_insights_totals_one_row_per_window(monkeypatch):
 
 def test_insights_totals_rerun_is_identical(monkeypatch):
     """NFR-1: a re-run over the same anchored windows replaces with identical
-    rows — replace whole-table semantics, never accumulating duplicates."""
+    rows - replace whole-table semantics, never accumulating duplicates."""
     _freeze_now(monkeypatch)
     monkeypatch.setattr(f"{MODULE}.requests.get", _totals_fake())
 
@@ -702,7 +702,7 @@ def test_archive_capture_rerun_same_natural_key_sets(monkeypatch):
 
 
 def test_archive_capture_issues_no_extra_api_requests(monkeypatch):
-    """SDD-D WU2 (NFR-2/ARC-S1): enabling capture adds zero API requests — the
+    """SDD-D WU2 (NFR-2/ARC-S1): enabling capture adds zero API requests - the
     recorded fetch equals the run without capture exactly."""
     _freeze_now(monkeypatch)
 
@@ -725,7 +725,7 @@ def test_archive_capture_issues_no_extra_api_requests(monkeypatch):
 
 def test_archive_capture_empty_windows_nothing_captured(monkeypatch):
     """SDD-D WU2 (CATCH-S2/ARC-S4): a run whose windows all answer ``data: []``
-    has zero rows, so nothing is captured — no invented dates or zeros."""
+    has zero rows, so nothing is captured - no invented dates or zeros."""
     _freeze_now(monkeypatch)
     monkeypatch.setattr(f"{MODULE}.requests.get", _totals_fake(common_empty_offsets={0, 30, 60}))
     capture = {"totals": [], "follower": []}
@@ -752,7 +752,7 @@ def test_archive_capture_all_null_follower_nothing_captured(monkeypatch):
     assert capture["follower"] == []
 
 
-# ─── SDD-D archive (WU2): main glue — D6 post-run, ARC-S5 fail-loud ─────────
+# ─── SDD-D archive (WU2): main glue - D6 post-run, ARC-S5 fail-loud ─────────
 
 
 def _patch_instagram_main_env(monkeypatch, tmp_path):
@@ -1038,7 +1038,7 @@ def test_media_media_url_and_new_fields(monkeypatch):
 
     assert len(items) == 1
     item = items[0]
-    # The core fix — media_url was previously dropped
+    # The core fix - media_url was previously dropped
     assert item["media_url"] == "https://ig.com/p/media_u1/img.jpg"
     # New fields
     assert item["thumbnail_url"] == "https://ig.com/p/media_u1/thumb.jpg"
@@ -1091,7 +1091,7 @@ def test_media_media_url_nullable_fields(monkeypatch):
 def test_business_profile_daily_guard_skips_same_day(monkeypatch):
     """RED: Business profile daily guard skips 2nd same-day call."""
     # Match the guard's clock (run_instagram uses datetime.now(timezone.utc)),
-    # not the frozen NOW fixture — otherwise this test breaks on any real date
+    # not the frozen NOW fixture - otherwise this test breaks on any real date
     # other than NOW's date (flaky across TZ/day boundaries).
     today = datetime.now(timezone.utc).date().isoformat()
 

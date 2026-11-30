@@ -1,7 +1,7 @@
 """Tests for the anti-freeze regression detector (spec IG6, design D9).
 
 The module under test (``agency_analytics.freeze_regression``) does not exist
-yet — this file is written FIRST so the focused run fails (RED, collection
+yet - this file is written FIRST so the focused run fails (RED, collection
 error) until it lands.
 
 The detector is pure: every test feeds in-memory row dicts (or a tiny CSV) and
@@ -226,7 +226,7 @@ def test_detector_is_parametrizable_for_other_connectors() -> None:
     Hypothetical facebook daily shape used only to prove the parametrization
     mechanism (IG6-R1). Real FB/YT wiring happens when those daily tables come
     into scope; inventing their constants here would be drift. The schema is
-    the helper default-scope (raw_dataset(None, ...)) — E-R3 single-sourcing.
+    the helper default-scope (raw_dataset(None, ...)) - E-R3 single-sourcing.
     """
     facebook_like = TableCheck(
         connector="facebook",

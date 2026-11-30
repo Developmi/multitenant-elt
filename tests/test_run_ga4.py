@@ -276,7 +276,7 @@ class TestRunReportErrorHandling:
 
 
 class TestMainFailFast:
-    """Main-driven fail-fast (SDD-C WU2, M-S1). run_ga4 has no ``main()`` —
+    """Main-driven fail-fast (SDD-C WU2, M-S1). run_ga4 has no ``main()`` -
     its bootstrap lives in the ``if __name__ == "__main__"`` block, so the test
     executes the real module as ``__main__`` via runpy. The broken client is
     active with ga4 enabled but missing ``service_account`` (C-S1 cross-case at

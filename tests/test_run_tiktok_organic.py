@@ -119,7 +119,7 @@ def test_archive_profile_stats_capture_appends_row(monkeypatch):
 
 def test_archive_profile_stats_rerun_same_single_key(monkeypatch):
     """SDD-D WU3 (ARC-S2): a re-run captures the same single natural key
-    (report_date=today) — nothing duplicated within one run."""
+    (report_date=today) - nothing duplicated within one run."""
     stats_response = _ok_response(
         {
             "data": {
@@ -160,7 +160,7 @@ def test_archive_profile_stats_rerun_same_single_key(monkeypatch):
     assert first_capture[0] is first_rows[0]
 
 
-# ─── SDD-D archive (WU3): main glue — D6 post-run, ARC-S5 fail-loud ─────────
+# ─── SDD-D archive (WU3): main glue - D6 post-run, ARC-S5 fail-loud ─────────
 
 
 class _TikTokRecordingClient:

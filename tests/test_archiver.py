@@ -523,7 +523,7 @@ class TestNoDbtRegistration:
         }
     )
 
-    # NOM-E-S2: the dlt child `__` table is registered-but-unused in v1 — a
+    # NOM-E-S2: the dlt child `__` table is registered-but-unused in v1 - a
     # legal dbt source that no model may select yet.
     _BREAKDOWNS_SELECT = "source('raw_instagram', 'insights_totals__breakdowns_history')"
 

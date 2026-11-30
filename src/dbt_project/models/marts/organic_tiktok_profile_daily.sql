@@ -1,18 +1,18 @@
 {{ config(tags=['marts', var('client_id')]) }}
 
 /*
-    organic_tiktok_profile_daily — daily TikTok organic profile mart (ORG-R3).
+    organic_tiktok_profile_daily - daily TikTok organic profile mart (ORG-R3).
 
     Consumer contract:
     * Grain: one row per run day (client_id, report_date) exposing the 4
       profile counts (follower_count, following_count, likes_count,
       video_count).
-    * Content: the live profile set (stg_tiktok_organic__profile_stats — latest
+    * Content: the live profile set (stg_tiktok_organic__profile_stats - latest
       run only) merged FULL OUTER with the append-only archive
       (raw_tiktok_organic.profile_stats_history) on report_date. Counts
       COALESCE(live, history), so a live row wins a same-day duplicate (values
       are identical on a re-run).
-    * ARC-R6 capture-gap limitation: series depth equals RUN DAYS ONLY — days
+    * ARC-R6 capture-gap limitation: series depth equals RUN DAYS ONLY - days
       without a pipeline run are absent from the mart (never zero-filled).
       Dashboards must not interpret a missing day as zero.
 */

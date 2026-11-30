@@ -7,10 +7,12 @@ services:
     container_name: agency_pipeline
     restart: "on-failure:5"
     user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,noexec,nosuid,nodev
+      - /home/app:size=64m,noexec,nosuid,nodev
     env_file:
       - path: ../../.env
-        required: false
-      - path: .env
         required: false
     security_opt:
       - no-new-privileges:true

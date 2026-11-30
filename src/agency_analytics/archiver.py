@@ -1,6 +1,6 @@
 """Append-only archive builders for raw-tenant ``_history`` tables (design D1-D7).
 
-Pure module — no ``dlt`` import, no DB, no I/O: every function derives
+Pure module - no ``dlt`` import, no DB, no I/O: every function derives
 in-memory SQL and flat-row structures that connector mains execute through
 ``pipeline.sql_client()`` right after ``pipeline.run`` (D3 seam; real
 execution validated in WU4). Archive tables are named ``<source>_history``
@@ -145,7 +145,7 @@ def insert_on_conflict(
     - ``rows``: empty -> returns ``(None, ())`` so the caller skips the
       statement (ARC-S4/CATCH-R3); zero invented rows ever reach the DB.
     - ``conflict_cols``: the arbiter; defaults to ``columns``. Callers pass the
-      natural keys (ARC-R4) — never ``captured_at`` (ARC-R3).
+      natural keys (ARC-R4) - never ``captured_at`` (ARC-R3).
     - Values are bound (params tuple), never interpolated (D3 threat row);
       dataset/table identifiers are quoted via :func:`quote_ident`.
 
@@ -177,8 +177,8 @@ def flatten_totals(
     """Project captured totals rows into ``insights_totals_history`` rows.
 
     Each captured row keeps its window identity (``date_start``/``date_end``),
-    the metric values in ``metric_columns`` order — a metric absent from the
-    API payload flattens to ``None`` (never invented) — and the run's
+    the metric values in ``metric_columns`` order - a metric absent from the
+    API payload flattens to ``None`` (never invented) - and the run's
     ``captured_at``. Nested ``breakdowns`` are ignored here (child rows come
     from :func:`flatten_breakdowns`).
     """
@@ -232,7 +232,7 @@ def flatten_follower(
 
     Captured entries are ``get_insights`` rows (``report_date`` + reach +
     follower_count); only the follower series is archived (D5), so ``reach``
-    never travels. Rows whose ``follower_count`` is None are dropped — an
+    never travels. Rows whose ``follower_count`` is None are dropped - an
     all-NULL series archives nothing (CATCH-R3).
     """
     rows: list[dict[str, Any]] = []

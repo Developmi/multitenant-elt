@@ -250,7 +250,7 @@ class TestExchangeCodeForTokens:
             "error_description": "Secret mismatch",
         }
         with patch("agency_analytics.tiktok_auth.requests.post", return_value=mock_response):
-            with pytest.raises(TikTokAuthError, match="invalid_client — Secret mismatch"):
+            with pytest.raises(TikTokAuthError, match="invalid_client - Secret mismatch"):
                 exchange_code_for_tokens("ck", "cs", "code", "http://localhost:8086/")
 
     def test_exchange_missing_refresh_token(self):
