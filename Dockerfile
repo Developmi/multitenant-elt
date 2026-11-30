@@ -49,6 +49,7 @@ FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb
 ARG SOURCE
 ARG REVISION
 ARG CREATED
+ARG VERSION="2.1.0"
 
 # ponytail: Temporary runtime apt patch to clear Debian security CVEs on CI gate:
 # - CVE-2026-85091 (zlib1g)
@@ -82,8 +83,11 @@ ENV \
 LABEL org.opencontainers.image.source="$SOURCE" \
       org.opencontainers.image.revision="$REVISION" \
       org.opencontainers.image.created="$CREATED" \
+      org.opencontainers.image.version="$VERSION" \
       org.opencontainers.image.title="multitenant-elt" \
       org.opencontainers.image.description="Multi-tenant ELT pipeline with dlt and dbt Core: 10 platform connectors, per-tenant schema isolation on PostgreSQL 16, Pydantic contracts, and Metabase dashboards." \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.authors="Miguel Lozano <miguel@developmi.com>" \
       org.opencontainers.image.vendor="Developmi"
 
 # Numeric UID (DL3066): non-numeric USER may not resolve in all runtimes; the

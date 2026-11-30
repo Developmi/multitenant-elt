@@ -45,7 +45,11 @@ services:
     build:
       context: ../../..
       dockerfile: Dockerfile
-    image: agency-pipeline-wipesim-mt:latest
+    image: agency-pipeline-wipesim-mt:test
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     environment:
       CLIENTS_DIR: /app/clients
       PYTHONPATH: /app/src
