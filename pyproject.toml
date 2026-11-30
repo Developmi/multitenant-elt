@@ -17,12 +17,12 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
-    "dlt[postgres]>=1.0",
+    "dlt[postgres]==1.32.0",
     "dbt-postgres>=1.8",
-    "pyyaml>=6.0",
+    "pyyaml==6.0.4",
     "requests>=2.31",
-    "python-dotenv>=1.0",
-    "google-auth>=2.0",
+    "python-dotenv==1.2.4",
+    "google-auth==2.63.1",
 ]
 
 [project.urls]
@@ -45,11 +45,11 @@ agency-analytics = "agency_analytics.cli:cli"
 
 [dependency-groups]
 dev = [
-    "mypy>=2.3.0",
-    "pytest>=9.1.1",
-    "ruff>=0.15.22",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
     "yamllint>=1.35.0",
-    "zizmor>=1.31.0",
+    "zizmor==1.33.1",
 ]
 
 [tool.pytest.ini_options]
