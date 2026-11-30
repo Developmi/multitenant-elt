@@ -321,9 +321,12 @@ test-security: check-exceptions scan-fs scan-config ## Exceptions check + Trivy 
 	if has $(EVIDENCE_DOCKERFILE) $(EVIDENCE_COMPOSE); then $(MAKE) --no-print-directory scan-base; fi; \
 	if has $(EVIDENCE_DOCKERFILE); then $(MAKE) --no-print-directory scan-image; fi
 
-scan-fs: ## Layer 1: repo filesystem (lockfile CVEs, secrets)
-	@mkdir -p $(SARIF_DIR)
-	$(CLEAN_ENV) $(TOOLS)/trivy fs --scanners vuln,secret $(GATE_FLAGS) $(VEX_FLAG) $(call SARIF_OUT,scan-fs) .
+scan-fs: ## Layer 1: repo filesystem (tracked files only: lockfile CVEs, secrets)
+	@$(EVID_SH) mkdir -p $(SARIF_DIR); \
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	git ls-files -z | xargs -0 -I{} cp --parents -a "{}" "$$tmp/"; \
+	$(CLEAN_ENV) $(TOOLS)/trivy fs --scanners vuln,secret $(GATE_FLAGS) $(VEX_FLAG) \
+	  $(if $(SARIF),--format sarif --output $(CURDIR)/$(SARIF_DIR)/scan-fs.sarif,--format table) "$$tmp"
 
 scan-config: ## Layer 2: Dockerfile, compose and IaC configuration
 	@mkdir -p $(SARIF_DIR)
