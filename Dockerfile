@@ -19,9 +19,9 @@ ARG CREATED=""
 # ─────────────────────────────────────────────────────────────────────────────
 # Stage 1 - builder: install Python dependencies via uv
 # ─────────────────────────────────────────────────────────────────────────────
-# python:3.12-slim <2026-11-22> - digest-pinned to stop base drift
+# python:3.12-slim <2026-11-29> - digest-pinned (glibc required by dbt-core wheels)
 # (dependabot `docker` updates bump this pin).
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS builder
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
 
 # uv 0.12.7 <2026-09-04> - digest-pinned (no :latest, clears hadolint DL3007)
 COPY --from=ghcr.io/astral-sh/uv:0.12.7@sha256:95f2aa1fe59274951cfe9b0cbc7972e879ff1004bc8945d130a32eb0dbd85945 /uv /uvx /bin/
@@ -41,8 +41,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # ─────────────────────────────────────────────────────────────────────────────
 # Stage 2 - runtime: minimal image with Python venv only
 # ─────────────────────────────────────────────────────────────────────────────
-# python:3.12-slim <2026-11-22> - digest-pinned (matches builder stage).
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+# python:3.12-slim <2026-11-29> - digest-pinned (matches builder stage).
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 
 # Re-declare ARGs inside the stage to consume the global defaults (Docker
 # scoping); --build-arg values override them for CI builds.
@@ -51,18 +51,12 @@ ARG REVISION
 ARG CREATED
 ARG VERSION="2.1.0"
 
-# ponytail: Temporary runtime apt patch to clear Debian security CVEs on CI gate:
-# - CVE-2026-85091 (zlib1g)
-# - CVE-2026-109518 (apt / libapt-pkg7.0)
-# - CVE-2026-124851 (libzstd1)
-# Sub-optimal layer pattern: base OS CVEs belong in the base image, but upstream
-# Debian package releases require explicit runtime package installation until new image builds.
+# Patch fixed Debian 13.8 CVE-2026-124851 (libzstd1) until upstream rebuilds
 # hadolint ignore=DL3008
 RUN apt-get update && \
-    apt-get install --no-install-recommends -y apt libapt-pkg7.0 zlib1g libzstd1 && \
-    rm -rf /var/lib/apt/lists/*
-
-RUN groupadd --gid 1000 app && \
+    apt-get install --no-install-recommends -y libzstd1 && \
+    rm -rf /var/lib/apt/lists/* && \
+    groupadd --gid 1000 app && \
     useradd --uid 1000 --gid app --shell /bin/bash --create-home app
 
 WORKDIR /app

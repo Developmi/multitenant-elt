@@ -286,8 +286,8 @@ check-exceptions: ## Validate .trivyignore.yaml (owner, upstream link, expiry wi
 	        (if ($$e.statement | type) != "string" or ($$e.statement | test("Owner:[[:space:]]*[^[:space:]]"; "i") | not) then "statement lacks Owner: <name>" else empty end), \
 	        (if ($$e.statement | type) != "string" or ($$e.statement | test("https?://[^[:space:]]+") | not) then "statement lacks an upstream link (URL)" else empty end), \
 	        (if ((($$e.paths // []) | length) == 0 and (($$e.purls // []) | length) == 0) then "no scope: add paths or purls (a repo-wide exception is not allowed)" else empty end), \
-	        (if ($$e.expired_at | tostring | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$$") | not) then "expired_at missing or not YYYY-MM-DD" \
-	         else (($$e.expired_at | tostring) + "T00:00:00Z" | fromdate) as $$x \
+	        (if ($$e.expired_at | tostring | sub("T.*$$"; "") | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$$") | not) then "expired_at missing or not YYYY-MM-DD" \
+	         else (($$e.expired_at | tostring | sub("T.*$$"; "")) + "T00:00:00Z" | fromdate) as $$x \
 	           | (if $$x < $$today then "expired on \($$e.expired_at)" \
 	              elif ($$x - $$today) > ($$max * 86400) then "expired_at \($$e.expired_at) is beyond the \($$max)-day window" else empty end) end) \
 	      ] | map("FAIL " + $$id + ": " + .) | .[] ), \
