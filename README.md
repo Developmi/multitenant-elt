@@ -6,17 +6,13 @@
 
 *Eliminate manual reporting across 10 marketing platforms - one pipeline, one dashboard, zero spreadsheets.*
 
-[![Version](https://img.shields.io/badge/Version-v2.1.0-blue?style=for-the-badge)](CHANGELOG.md)
-[![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
-[![Docker](https://img.shields.io/badge/Docker_|_READY-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
-[![CI](https://img.shields.io/badge/CI-Passing-brightgreen?style=for-the-badge)](.github/workflows)
-[![Tests](https://img.shields.io/badge/Tests-547%20passed%20(96%25)-success?style=for-the-badge)](tests)
-[![FinOps](https://img.shields.io/badge/FinOps-98%25%20OpEx%20Reduction%20(modeled%20estimate)-2ea44f?style=for-the-badge)](#-finops--cost-efficiency)
-[![Security](https://img.shields.io/badge/Security-Trivy%20%7C%20Cosign%20%7C%20SLSA-blue?style=for-the-badge)](SECURITY.md)
+[![Version](https://img.shields.io/github/v/tag/Developmi/multitenant-elt?sort=semver&style=for-the-badge&label=Version)](CHANGELOG.md)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![License](https://img.shields.io/github/license/Developmi/multitenant-elt?style=for-the-badge)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Production_Active-brightgreen?style=for-the-badge)](#-features)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
-[![Maintainer](https://img.shields.io/badge/Maintainer-Miguel_Lozano-black?style=for-the-badge)](https://github.com/Miguel-DevOps)
-[![Role](https://img.shields.io/badge/Cloud_&_Infrastructure_Engineer-333?style=for-the-badge)](https://developmi.com)
+[![CI](https://img.shields.io/github/actions/workflow/status/Developmi/multitenant-elt/test.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](.github/workflows/test.yml)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
+[![Supply Chain](https://img.shields.io/badge/Supply_Chain-Cosign_|_Trivy-4A90D9?style=for-the-badge)](SECURITY.md)
 
 </div>
 
@@ -89,8 +85,8 @@ mindmap
 - **Data contracts & Schema integrity**: Multi-layer contract validation — YAML client configurations validated via strict type and schema contracts (`client_config.py`, providing Pydantic-compatible data contracts with zero external overhead), raw ingestion schema typing enforced by `dlt`, and relational models verified by 75+ `dbt` tests
 - **No-code connector config**: Add/remove platforms per client via YAML, no code changes
 - **Pipeline orchestration**: Native Python engine (`pipeline_runner.py`), dynamic client execution plans, database run step metrics, health checks, and Telegram alerts
-- **dbt transformations**: 30 staging models → intermediate → marts (35 models total)
-- **Quality gate**: 548 tests (547 passed, 1 skipped), 96% coverage, ruff linting, mypy type checking, Trivy security scan
+- **dbt transformations**: 28 staging models → intermediate → marts (36 models total)
+- **Quality gate**: 549 tests (548 passed, 1 skipped), ruff linting, mypy type checking, Trivy security scan
 - **Docker native**: Isolated services, two Docker networks, no vendor lock-in
 
 ---
@@ -186,7 +182,7 @@ make docker-up-all     # Start Postgres, Pipeline, and Metabase (opt-in profile)
 
 ```bash
 make setup-env        # Ensure .env exists
-make test             # 547 tests should pass (96% coverage)
+make test             # 548 passed, 1 skipped
 
 # Run full Python E2E pipeline:
 make pipeline
@@ -201,11 +197,10 @@ uv run multitenant-elt pipeline --client acme
 
 Metabase is **not** part of the default stack: it is gated behind the `metabase`
 compose profile (enabled by `make docker-up-all` / `make docker-metabase`).
-Before first start, set `METABASE_READER_ENABLED=true` in
-`services/db/.env` and make `METABASE_READER_PASSWORD` match `MB_DB_PASS` in
-`services/metabase/.env`; the init bootstrap then creates the `metabase_reader`
-role. Open `http://localhost:3000` and connect the `metabase_reader` Postgres
-user.
+Before first start, set `METABASE_READER_ENABLED=true` in the root `.env`
+and make `METABASE_READER_PASSWORD` match `MB_DB_PASS` in `.env`; the init
+bootstrap then creates the `metabase_reader` role. Open `http://localhost:3000`
+and connect the `metabase_reader` Postgres user.
 
 ---
 
@@ -233,7 +228,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for full design.
 │
 ├── src/                            # Application source
 │   ├── connectors/                 #   10 dlt connector scripts
-│   ├── dbt_project/                #   35 dbt models + macros
+│   ├── dbt_project/                #   36 dbt models + macros
 │   └── agency_analytics/           #   CLI module
 │
 ├── clients/                        # Multi-tenant YAML config
@@ -245,7 +240,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for full design.
 │   ├── pipeline.sh
 │   └── setup-networks.sh
 │
-├── tests/                          # 548 unit & integration tests (547 passed, 1 skipped, 96% coverage)
+├── tests/                          # 549 unit & integration tests (548 passed, 1 skipped)
 ├── .env.example
 ├── pyproject.toml
 └── .gitignore
@@ -273,10 +268,8 @@ make docker-up-all     # Postgres 16 → Pipeline worker → Metabase
 
 ### Service isolation
 
-Each service runs in its own Compose stack with separate `.env` files:
-- `services/db/.env` - database credentials
-- `services/pipeline/.env` - API tokens, dlt/dbt config
-- `services/metabase/.env` - Metabase credentials
+All services resolve their configuration from a single root `.env` file
+(created from `.env.example` via `make setup-env`).
 
 Docker networks (`agency_analytics_net`, `agency_internal_net`) isolate traffic.
 Metabase attaches to both networks to reach Postgres, so it shares a bridge with
@@ -331,7 +324,7 @@ See [.env.example](.env.example) for the full list of environment variables.
 ## 🧪 Tests & Quality Gate
 
 ```bash
-make test               # Run all tests (547 passed, 1 skipped, 96% coverage)
+make test               # Run all tests (548 passed, 1 skipped)
 make lint               # ruff check
 make typecheck          # mypy
 make test-security      # Trivy vulnerability & secret scan
@@ -410,14 +403,10 @@ Licensed under the [MIT License](./LICENSE).
 
 **Maintained by:** Miguel Lozano | Developmi
 
-- **Role:** Cloud & Infrastructure Engineer | FinOps & Bare Metal Specialist
+- **Role:** Infrastructure & DevSecOps Consultant
 - **Philosophy:** *Security is not a feature; it is the baseline.*
 - **Website:** [developmi.com](https://developmi.com)
 - **GitHub:** [Miguel Lozano](https://github.com/Miguel-DevOps)
 - **Organization GitHub:** [Developmi](https://github.com/Developmi)
 - **LinkedIn:** [Miguel Lozano](https://www.linkedin.com/in/miguel-dev-ops)
-
----
-
-© 2026 Miguel Lozano | Developmi. Licensed under the [MIT License](./LICENSE).
 
