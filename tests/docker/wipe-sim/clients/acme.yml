@@ -1,4 +1,4 @@
-# Wipe-sim fixture (WU10, spec G-S2) — NO es el clients/acme.yml del repo.
+# Wipe-sim fixture (WU10, spec G-S2) - NO es el clients/acme.yml del repo.
 # Copia ACTIVE del contrato E-R1 con overlap meta/tiktok/google (A-S1). El
 # repo tracked clients/acme.yml permanece intacto (active: false); este
 # fixture solo vive en el entorno aislado wipesim_mt.

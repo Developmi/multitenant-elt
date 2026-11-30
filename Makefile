@@ -1,5 +1,5 @@
 # ==============================================================================
-# multitenant-elt — Makefile (Developmi standard)
+# multitenant-elt - Makefile (Developmi standard)
 # Contract: make-toolchain-contract.md. Owner: pipeline-engineer.
 # ==============================================================================
 

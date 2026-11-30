@@ -6,18 +6,18 @@ the real sim postgres through a real dlt ``pipeline.sql_client()``:
 
 * per table one idempotent ``CREATE TABLE IF NOT EXISTS`` (design D4), then
 * one guarded multi-row ``INSERT ... ON CONFLICT DO NOTHING`` with bound
-  ``%s`` params (archiver.insert_on_conflict, D3 — the single multi-row
+  ``%s`` params (archiver.insert_on_conflict, D3 - the single multi-row
   statement per table whose shape is asserted offline in WU1 and whose real
   Postgres execution is validated HERE: a re-run over the same natural keys
   must exit 0 and leave counts/``captured_at`` untouched).
 
 The captured payloads are NOT re-fetched (no API): they come from
-``seed_synthetic``'s corrida getters — the same single source that loads the
-live tables — so the archive always consumes exactly what the simulated run
+``seed_synthetic``'s corrida getters - the same single source that loads the
+live tables - so the archive always consumes exactly what the simulated run
 served. Two corridas model the horizon drift of spec ARC-S3:
 
-* corrida K    — horizon still serves window W + CUR: everything is archived.
-* corrida K+1  — live replace already evicted W: only CUR keys are re-sent and
+* corrida K    - horizon still serves window W + CUR: everything is archived.
+* corrida K+1  - live replace already evicted W: only CUR keys are re-sent and
   skipped by DO NOTHING; W survives ONLY in the ``_history`` tables.
 
 ``--skip-follower`` simulates the CATCH-S1 partial-run state: the archive
@@ -41,8 +41,8 @@ sys.path.insert(0, "/app/src")
 sys.path.insert(0, "/app/src/connectors")
 
 import dlt  # noqa: E402
-import run_instagram as ig_connector  # noqa: E402 — metric columns source of truth
-import seed_synthetic as seed  # noqa: E402 — corrida fixtures (single source)
+import run_instagram as ig_connector  # noqa: E402 - metric columns source of truth
+import seed_synthetic as seed  # noqa: E402 - corrida fixtures (single source)
 
 from agency_analytics import archiver, client_config  # noqa: E402
 
@@ -85,7 +85,7 @@ def _archive_instagram(
     )
     if skip_follower:
         # CATCH-S1: simulate the archive failing right after the totals + child
-        # inserts — the follower keys of this run are left unarchived.
+        # inserts - the follower keys of this run are left unarchived.
         print("[archive] simulated mid-archive crash before the follower insert")
         return
     _archive_table(

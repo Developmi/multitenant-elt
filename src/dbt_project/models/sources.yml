@@ -2,7 +2,7 @@ version: 2
 
 sources:
   # M1 source routing (design D1, spec B-R2): the raw_* connector schemas below
-  # are jinja-rendered per invocation — schema becomes raw_<connector>_<client_id>
+  # are jinja-rendered per invocation - schema becomes raw_<connector>_<client_id>
   # for the running client (tenant silo: stg_* reads its own raw namespace).
   # The `public` observability source at the bottom stays static: monitoring is
   # shared and client-partitioned by row (client_id), never per-client schema.

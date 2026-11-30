@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# multitenant-elt — Bootstrap RBAC idempotente v2 (spec D, design D4/D5)
+# multitenant-elt - Bootstrap RBAC idempotente v2 (spec D, design D4/D5)
 # ---------------------------------------------------------------------------
 # v2 (multi-tenancy-real): los schemas por tenant YA NO se pre-crean aquí.
 # `raw_<connector>_<client_id>` los crea dlt y `client_<client_id>` los crea
-# dbt al primer load/build (create-on-first-load, D4) — ambos como
+# dbt al primer load/build (create-on-first-load, D4) - ambos como
 # POSTGRES_USER, único escritor operacional. El rol de solo-lectura de
 # Metabase es OPT-IN vía env-gate (D5, default OFF):
 #
@@ -14,7 +14,7 @@ set -euo pipefail
 # Con el gate en OFF no existe rol ni grants (escenario D-S1). Con el valor
 # EXACTO "true" (gate booleano estricto; cualquier otro valor = OFF) la rama
 # es idempotente y cubre:
-#   1. rol `metabase_reader` (crear si falta / sincronizar password) — DO
+#   1. rol `metabase_reader` (crear si falta / sincronizar password) - DO
 #      block + \gexec con format('%L'), mismo patrón que v1,
 #   2. catch-up USAGE + SELECT sobre objetos YA EXISTENTES, enumerados vía
 #      information_schema.schemata (sin listas YAML/hardcodeadas → cubre
@@ -30,10 +30,10 @@ set -euo pipefail
 #   docker exec agency_postgres /docker-entrypoint-initdb.d/02-bootstrap-rbac.sh
 #
 # Variables de entorno (heredadas del container; defaults de desarrollo):
-#   POSTGRES_USER            (default: agency_admin) — también grantor de default privileges
+#   POSTGRES_USER            (default: agency_admin) - también grantor de default privileges
 #   POSTGRES_DB              (default: agency_dw)
-#   METABASE_READER_ENABLED  (default: false) — "true" habilita la rama Metabase
-#   METABASE_READER_PASSWORD (default dev: metabase_reader_dev) — DEBE
+#   METABASE_READER_ENABLED  (default: false) - "true" habilita la rama Metabase
+#   METABASE_READER_PASSWORD (default dev: metabase_reader_dev) - DEBE
 #   coincidir con MB_DB_PASS de services/metabase/.env en despliegues reales.
 
 POSTGRES_USER="${POSTGRES_USER:-agency_admin}"
@@ -54,7 +54,7 @@ echo "[init] schema compartido staging OK"
 
 # --- 2) metabase_reader: rama OPT-IN (env-gate estricto) ----------------------
 # Gate booleano estricto: SOLO el valor exacto "true" habilita la rama;
-# cualquier otro valor (vacío, "True", "1", ...) se trata como OFF — fail-safe
+# cualquier otro valor (vacío, "True", "1", ...) se trata como OFF - fail-safe
 # por defecto sin role ni grants (D-S1, threat matrix shell/subprocess).
 if [ "${METABASE_READER_ENABLED}" = "true" ]; then
   # 2a) Rol (crear si falta; sincronizar password). CREATE ROLE no tiene

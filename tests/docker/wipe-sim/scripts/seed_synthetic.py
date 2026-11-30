@@ -3,11 +3,11 @@
 Replicates the exact runtime contract of the connector mains (design D6/D10,
 spec A-R1/A-R2/A-R3) but with local fixture rows instead of live API payloads:
 
-* ``pipeline_name = f"{connector}_{client_id}"``  (A-R2 — dlt state key)
+* ``pipeline_name = f"{connector}_{client_id}"``  (A-R2 - dlt state key)
 * ``dataset_name  = client_config.raw_dataset(client_id, connector)``
-  (A-R1 — ``raw_<connector>_<client_id>`` via the shared naming helper)
+  (A-R1 - ``raw_<connector>_<client_id>`` via the shared naming helper)
 * resources ``ads`` / ``campaigns`` with ``write_disposition="replace"``
-  (A-R3 — per-tenant full replace is the isolation boundary)
+  (A-R3 - per-tenant full replace is the isolation boundary)
 
 Fixtures mirror the FULL column surface each connector's dbt staging models
 reference (``stg_<conn>__ads`` / ``stg_<conn>__campaigns``), so per-client
@@ -22,7 +22,7 @@ to the connectors whose mains run the post-run append-only archiver:
   current CUR, each with nested ``breakdowns`` children) + ``insights_daily``
   (follower series OLDER + RECENT) under ``raw_instagram_<client>``.
 * ``--connector instagram --corrida K+1`` -> same tables REPLACED with the
-  horizon after it moved: CUR totals only, RECENT follower only — window W is
+  horizon after it moved: CUR totals only, RECENT follower only - window W is
   evicted from the live tables (spec ARC-S3: W survives only in ``_history``).
 * acme follower fixtures carry an extra mid day 2026-08-05 (E ORG-S4 fixture,
   design D5): corrida K answers follower (bias*10+5 -> archived), corrida K+1
@@ -70,7 +70,7 @@ COUNTS: dict[str, int] = {"acme": 2, "nike": 3}
 # Two consecutive dlt corridas per client model the servable-horizon drift
 # that motivates the archive (spec ARC-S3): corrida K still serves the older
 # totals window W plus the current window CUR; corrida K+1 replaces the live
-# tables with the moved horizon (CUR only) — W is evicted from LIVE, and only
+# tables with the moved horizon (CUR only) - W is evicted from LIVE, and only
 # the ``_history`` archive keeps it. Every value/date below is deterministic
 # and client-distinct so assertions are stable and cross-tenant leaks
 # detectable. The corrida getters are imported by archive_synthetic.py so the
@@ -126,7 +126,7 @@ def _ig_totals_row(client_id: str, window: dict[str, dt.date], window_index: int
 
     Common metrics always answer (value = client bias + window offset);
     gated metrics answer ONLY in the current window (``window_index == 1``,
-    IG3-R1 mirror) and stay NULL elsewhere — never invented (IG3-R2). Nested
+    IG3-R1 mirror) and stay NULL elsewhere - never invented (IG3-R2). Nested
     ``breakdowns`` travel inside the payload exactly as the real capture holds
     them (design G2), so the child history keys rebuild from the parent row.
     """
@@ -140,7 +140,7 @@ def _ig_totals_row(client_id: str, window: dict[str, dt.date], window_index: int
     # Both gated metrics answer in the current window (IG3-R1 mirror) and stay
     # NULL elsewhere. profile_links_taps MUST answer at least in the current
     # window or dlt never creates the live column (all-NULL values infer no
-    # column), which breaks stg_instagram__insights_totals — first executed in
+    # column), which breaks stg_instagram__insights_totals - first executed in
     # the sim by the E organic gate (WU-E4).
     row["follows_and_unfollows"] = bias + window_index if window_index == 1 else None
     row["profile_links_taps"] = bias + window_index if window_index == 1 else None
@@ -178,8 +178,8 @@ def _follower_row(client_id: str, report_date: dt.date, no_data: bool = False) -
 
 def ig_follower_corrida(client_id: str, corrida: str) -> list[dict[str, Any]]:
     """Follower series the run serves (trailing-window drift, probe obs #537):
-    * K   — OLDER + MID + RECENT days; every day answers follower_count.
-    * K+1 — MID days carry the follower NULL no-data marker (reach present, E
+    * K   - OLDER + MID + RECENT days; every day answers follower_count.
+    * K+1 - MID days carry the follower NULL no-data marker (reach present, E
       ORG-S4) + RECENT days only (the API stops serving the older rows; the
       archiver flattener drops NULL-follower entries, so the archive keeps the
       corrida-K value on the mid day).
@@ -357,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
     client = client_config.load_client(args.client)
     connectors = [args.connector] if args.connector else client_config.enabled_connectors(client)
     if not connectors:
-        print(f"[seed] client {args.client}: no connectors — nothing to load")
+        print(f"[seed] client {args.client}: no connectors - nothing to load")
         return 0
 
     for connector in connectors:

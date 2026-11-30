@@ -1,4 +1,4 @@
-# Wipe-sim aislado — multi-tenancy-real (WU10, spec G-S2 / design D10)
+# Wipe-sim aislado - multi-tenancy-real (WU10, spec G-S2 / design D10)
 # ---------------------------------------------------------------------------
 # Stack 100% AISLADO del entorno real del usuario: proyecto `wipesim_mt`, red
 # `wipesim_mt_net`, volumen `wipesim_mt_pgdata`, servicios postgres+pipeline
@@ -12,7 +12,7 @@
 #   en el escenario D-S1 vía `docker compose exec -e ...`).
 # - pipeline: imagen construida DESDE CERO (compose build --no-cache) desde
 #   el Dockerfile raíz; monta el src REAL del repo (sujeto de prueba) en
-#   /app/src (ro — el repo nunca se escribe; dbt escribe en /tmp del
+#   /app/src (ro - el repo nunca se escribe; dbt escribe en /tmp del
 #   container), los clients fixture del wipe-sim en /app/clients (acme/nike
 #   ACTIVE + overlap meta/tiktok/google; zeta sin conectores para G-S1) y el
 #   seed sintético en /app/wipesim. Credenciales dbt/dlt inline de sim.

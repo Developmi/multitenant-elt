@@ -43,7 +43,7 @@ Semantics:
 
 * ``state == "ok"``      the API returned an entry with a real value (0 is a
                          real zero, never an empty dataset);
-* ``state == "empty"``   the API answered ``data: []`` or omitted the metric —
+* ``state == "empty"``   the API answered ``data: []`` or omitted the metric -
                          stored as ``None``, never 0 (IG3-R2);
 * ``state == "unsupported"``  an error-100 measurement (breakdown axis);
 * ``state == "gated_skipped"``  not requested because followers < 100 (IG3-R1).
@@ -56,7 +56,7 @@ accounts_engaged/replies/reposts declare no breakdown and are never requested
 with one (asking is an API error). Breakdowns are only valid with
 ``metric_type=total_value`` and are requested one metric per call.
 
-Exit codes (all non-fatal for the pipeline — the probe is never wired in):
+Exit codes (all non-fatal for the pipeline - the probe is never wired in):
 
 * 0  probe completed and printed/wrote the report;
 * 3  probe could not run (missing --read-only, client file, token env, ...);

@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from typing import Iterable
 
 # Monitoring chain always selected for every client run (spec A1). The
-# stg_public__ parents live ONLY here — not in the per-connector mapping.
+# stg_public__ parents live ONLY here - not in the per-connector mapping.
 MONITORING_CHAIN: tuple[str, ...] = (
     "stg_public__pipeline_runs",
     "stg_public__pipeline_run_steps",
@@ -101,7 +101,7 @@ def build_plan(enabled: Iterable[str]) -> Plan:
 
     Returns the staging models of every known enabled connector (in ``enabled``
     order, duplicates collapsed) followed by the always-present
-    MONITORING_CHAIN. Connectors without a mapping are ignored — nothing
+    MONITORING_CHAIN. Connectors without a mapping are ignored - nothing
     outside the staging whitelist is ever dragged in.
     """
     seen: set[str] = set()
@@ -119,7 +119,7 @@ def organic_marts(enabled: Iterable[str]) -> tuple[str, ...]:
     """Resolve the organic mart select for a client's enabled connectors.
 
     Returns the mart files of every known organic connector (in ``enabled``
-    order, duplicates collapsed) — the same seen-dedupe shape ``build_plan``
+    order, duplicates collapsed) - the same seen-dedupe shape ``build_plan``
     uses. Connectors without an organic mapping contribute nothing, so clients
     without organic connectors get an empty tuple (spec E SEL-R1).
     """

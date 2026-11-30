@@ -35,7 +35,7 @@ Thumbs.db
 .envrc
 
 
-# Client configs — real client YAMLs are local-only and must never be staged;
+# Client configs - real client YAMLs are local-only and must never be staged;
 # the repo tracks only the sample clients (_template/acme/nike).
 clients/*.yml
 
@@ -97,7 +97,7 @@ sbom.*.json
 *.attestation
 sarif/
 
-# Package management — uv.lock is intentionally TRACKED (reproducible
+# Package management - uv.lock is intentionally TRACKED (reproducible
 # `uv sync --frozen`; CI and the Dockerfile depend on it).
 
 # Logs / temp

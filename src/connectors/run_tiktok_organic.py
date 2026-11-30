@@ -33,7 +33,7 @@ def _refresh_access_token(client_key: str, client_secret: str, refresh_token: st
     if "error" in result:
         raise Exception(
             f"[TIKTOK_ORGANIC] Token refresh failed: {result.get('error', 'unknown')}"
-            f" — {result.get('error_description', '')}"
+            f" - {result.get('error_description', '')}"
         )
 
     return result
@@ -248,7 +248,7 @@ def main():
         dataset_name=client_config.raw_dataset(args.client, "tiktok_organic"),
     )
     # SDD-D (D1): capture this run's profile_stats row in memory while dlt
-    # extracts — zero extra API calls (ARC-R2/NFR-2).
+    # extracts - zero extra API calls (ARC-R2/NFR-2).
     capture: dict[str, list[dict[str, Any]]] = {"profile_stats": []}
     info = pipeline.run(
         tiktok_organic_source(

@@ -615,7 +615,7 @@ class TestHandleResponse:
 
 class TestMainBootstrap:
     """Main-driven regression (SDD-C WU2, M-S2b): youtube leniency preserved.
-    Approval-style test — passes before and after the WU2 hunks; its failure
+    Approval-style test - passes before and after the WU2 hunks; its failure
     mode is the env guard being wrongly added to run_youtube (missing_envs
     would turn the graceful API-key skip into exit 1).
     """

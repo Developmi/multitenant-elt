@@ -105,7 +105,7 @@ models:
           - accepted_values:
               arguments:
                 # Meta IG media_type enumeration (v25.0). Real data (real BD +
-                # wipe-sim, 811 rows) yields CAROUSEL_ALBUM, never CAROUSEL —
+                # wipe-sim, 811 rows) yields CAROUSEL_ALBUM, never CAROUSEL -
                 # the old token was a stale doc value (WU5 gate finding).
                 values: ["IMAGE", "VIDEO", "REELS", "CAROUSEL_ALBUM"]
 
@@ -348,7 +348,7 @@ models:
   - name: organic_instagram_totals
     description: |-
       Window-grain Instagram totals per client (ORG-R1). One row per
-      (client_id, date_start, date_end) — windows never fan out to daily rows.
+      (client_id, date_start, date_end) - windows never fan out to daily rows.
       Live serving set merged FULL OUTER with the insights_totals_history
       archive on the window key, live-first; history supplies windows evicted
       (>90d) from live. window_label marks provenance: 'recency' when live
@@ -360,7 +360,7 @@ models:
       # Composite-key grain guard. dbt-core's built-in `unique` accepts a
       # single column_name, so the compound key is expressed as a concatenated
       # column expression (supported dbt >= 1.10.5; corrected at apply, slice
-      # B WU-E4 — semantics unchanged from the original compound-key intent).
+      # B WU-E4 - semantics unchanged from the original compound-key intent).
       - unique:
           arguments:
             column_name: "(client_id::varchar || '|' || date_start::text || '|' || date_end::text)"
@@ -379,7 +379,7 @@ models:
           - not_null
       - name: window_label
         description: |-
-          Provenance of the winning row — 'recency' when the live set serves
+          Provenance of the winning row - 'recency' when the live set serves
           the window, 'archived' when only the archive holds it.
         tests:
           - accepted_values:
@@ -400,7 +400,7 @@ models:
       (client_id, report_date); a row exists when either the live daily set or
       the follower_count_history archive holds the date. reach comes from live
       only (NULL on history-only days); follower COALESCEs live value to the
-      archived value — a NULL live follower is a no-data marker, never 0, and
+      archived value - a NULL live follower is a no-data marker, never 0, and
       never shadows an archived value beyond the 30d live horizon.
     tests:
       # Composite-key grain guard (concat-expression route, see totals block).
@@ -422,7 +422,7 @@ models:
           the archive.
       - name: follower_count
         description: |-
-          Daily follower count — live value when inside the 30d horizon and
+          Daily follower count - live value when inside the 30d horizon and
           non-NULL, otherwise the archived value; never 0 for a no-data day.
 
   - name: organic_tiktok_profile_daily
@@ -431,7 +431,7 @@ models:
       day (client_id, report_date) exposing the 4 profile counts; live set
       merged FULL OUTER with the profile_stats_history archive, live winning
       a same-day duplicate. ARC-R6 capture-gap limitation: series depth equals
-      run days only — days without a pipeline run are absent, never zero.
+      run days only - days without a pipeline run are absent, never zero.
     tests:
       # Composite-key grain guard (concat-expression route, see totals block).
       - unique:

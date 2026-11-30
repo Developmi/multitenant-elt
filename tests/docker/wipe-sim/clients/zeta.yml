@@ -1,4 +1,4 @@
-# Wipe-sim fixture (WU10, spec G-S1) — cliente activo SIN conectores
+# Wipe-sim fixture (WU10, spec G-S1) - cliente activo SIN conectores
 # habilitados: el bootstrap/run no debe crear ningún schema raw_*_zeta y nada
 # debe fallar. Solo vive en el entorno aislado wipesim_mt.
 client_id: zeta

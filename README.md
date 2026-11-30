@@ -16,7 +16,7 @@
 
 </div>
 
-**Multi-tenant marketing data pipeline** — sovereign data stack (`dlt` + `dbt` + PostgreSQL 16 / ClickHouse + Metabase): extract data from 10 ad and social platforms, transform it into clean metrics, and visualize it in Metabase. Built for digital agencies managing multiple clients.
+**Multi-tenant marketing data pipeline** - sovereign data stack (`dlt` + `dbt` + PostgreSQL 16 / ClickHouse + Metabase): extract data from 10 ad and social platforms, transform it into clean metrics, and visualize it in Metabase. Built for digital agencies managing multiple clients.
 
 ```mermaid
 mindmap
@@ -82,7 +82,7 @@ mindmap
 - **10 data connectors**: Meta Ads, TikTok Ads, Google Ads, Facebook Pages, Instagram Business, TikTok Organic, YouTube Data, Pinterest, GA4, GTM
 - **Honest status tracking**: See [Connector status](#-connector-status) for which integrations are tested live (8/10) vs. code-complete only (2/10)
 - **Multi-tenant by design**: per-client raw namespaces and dbt output schemas (`raw_<connector>_<client_id>` / `client_<client_id>`), YAML client config, shared observability
-- **Data contracts & Schema integrity**: Multi-layer contract validation — YAML client configurations validated via strict type and schema contracts (`client_config.py`, providing Pydantic-compatible data contracts with zero external overhead), raw ingestion schema typing enforced by `dlt`, and relational models verified by 75+ `dbt` tests
+- **Data contracts & Schema integrity**: Multi-layer contract validation - YAML client configurations validated via strict type and schema contracts (`client_config.py`, providing Pydantic-compatible data contracts with zero external overhead), raw ingestion schema typing enforced by `dlt`, and relational models verified by 75+ `dbt` tests
 - **No-code connector config**: Add/remove platforms per client via YAML, no code changes
 - **Pipeline orchestration**: Native Python engine (`pipeline_runner.py`), dynamic client execution plans, database run step metrics, health checks, and Telegram alerts
 - **dbt transformations**: 28 staging models → intermediate → marts (36 models total)
@@ -114,7 +114,7 @@ mindmap
 
 ## 🔌 Connector status
 
-*Transparency over hype. All 10 connectors are implemented with unit tests and dbt staging models. 8 have been tested against live APIs with production client schemas (Meta Ads, Facebook Pages, Instagram Business, TikTok Organic, YouTube Data, Google Ads, GA4, GTM) — the remaining 2 (TikTok Ads, Pinterest) have complete code and mock unit tests ready for live validation.*
+*Transparency over hype. All 10 connectors are implemented with unit tests and dbt staging models. 8 have been tested against live APIs with production client schemas (Meta Ads, Facebook Pages, Instagram Business, TikTok Organic, YouTube Data, Google Ads, GA4, GTM) - the remaining 2 (TikTok Ads, Pinterest) have complete code and mock unit tests ready for live validation.*
 
 | Connector | Type | Tested live | Production ready | Notes |
 |-----------|------|:-----------:|:----------------:|-------|
@@ -136,7 +136,7 @@ Instagram Business connector (never part of the scheduled pipeline). A
 backward-compatible shim is maintained at `agency_analytics.ig_probe`. It answers
 which account-insights metrics respond today and with which `metric_type`, the
 real retention horizon per trailing window, which breakdown axes work per
-metric, and eligibility below 100 followers — the data that drives the
+metric, and eligibility below 100 followers - the data that drives the
 `insights_daily` / `insights_totals` split and backfill decisions.
 
 ```bash
@@ -208,7 +208,7 @@ and connect the `metabase_reader` Postgres user.
 
 - **Ingestion**: Each platform has a standalone dlt script with exponential backoff, rate-limit handling, and token-expiry detection; every run targets a per-client raw dataset (`raw_<connector>_<client_id>`, full replace per tenant)
 - **Data contracts**: Client configuration and tenant schemas follow strict contract definitions (`client_config.py` per-connector schema specifications with Pydantic-compatible data contracts), preventing invalid client configs before ingestion starts
-- **Storage & Warehouse**: Dual-engine analytical design — currently deployed with **PostgreSQL 16** (per-client raw schemas `raw_<connector>_<client_id>`, staging, and transformed `client_<id>` marts) with architectural alignment for **ClickHouse** analytical warehouse ingestion via dlt destination adapters, matching Developmi's sovereign data platform stack (`dlt + dbt + ClickHouse + Metabase`)
+- **Storage & Warehouse**: Dual-engine analytical design - currently deployed with **PostgreSQL 16** (per-client raw schemas `raw_<connector>_<client_id>`, staging, and transformed `client_<id>` marts) with architectural alignment for **ClickHouse** analytical warehouse ingestion via dlt destination adapters, matching Developmi's sovereign data platform stack (`dlt + dbt + ClickHouse + Metabase`)
 - **Transformation**: dbt with multi-tenant routing - `generate_schema_name` sends tenant models to `client_<id>` and sources.yml jinja resolves each client's own raw namespace
 - **Visualization**: Metabase (opt-in compose profile) connected as `metabase_reader`, a read-only Postgres role that only exists when `METABASE_READER_ENABLED=true`
 - **Orchestration**: Native Python orchestrator (`multitenant-elt pipeline`) executed directly, via `make pipeline`, or nightly via cron wrapper `./scripts/pipeline.sh`; validates Docker health, dynamically executes client plans, tracks run steps in PostgreSQL, and sends Telegram summaries
@@ -273,7 +273,7 @@ All services resolve their configuration from a single root `.env` file
 
 Docker networks (`agency_analytics_net`, `agency_internal_net`) isolate traffic.
 Metabase attaches to both networks to reach Postgres, so it shares a bridge with
-the pipeline container — its guard is a dedicated read-only DB role
+the pipeline container - its guard is a dedicated read-only DB role
 (`metabase_reader`, opt-in), not network isolation (see
 [ARCHITECTURE.md](ARCHITECTURE.md) → Honest Network Posture).
 
@@ -293,10 +293,10 @@ Honest notes on the published artifact:
 
 - Each published `vX` tag is multi-arch (amd64 + arm64), cosign-signed
   (keyless), and carries a CycloneDX SBOM plus SLSA attestation, generated by
-  CI. No `:latest` pointer is published — tags are the only release mechanism.
+  CI. No `:latest` pointer is published - tags are the only release mechanism.
 - The image `CMD` is an idle worker placeholder. Full orchestration keeps using
   the local Compose stacks (`make docker-up-all`), which bind-mount `../../src`
-  and `../../clients` over the baked-in copies at runtime — the mount shadows
+  and `../../clients` over the baked-in copies at runtime - the mount shadows
   the image content, so dev and published layouts match.
 - Local development still uses `make docker-build`; nothing switches to the
   published image automatically.

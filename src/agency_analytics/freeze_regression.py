@@ -14,12 +14,12 @@ per-day ``time_series``; the other metrics are window scalars.
 This module is the shared, additive artifact (IG8): pure functions over
 in-memory rows (or CSV), parametrized per connector through
 :class:`TableCheck`. Instagram is wired now (IG6 enforced); Facebook/YouTube
-reuse the same primitives when their daily tables come into scope — nothing
+reuse the same primitives when their daily tables come into scope - nothing
 here hardcodes an Instagram column name in the logic.
 
 Schema scope (multi-tenancy, spec E-R3 / design D8): every :class:`TableCheck`
-is wired to the naming helper's default scope — ``raw_dataset(None,
-connector)``, the legacy shared ``raw_<connector>`` — and never to a hardcoded
+is wired to the naming helper's default scope - ``raw_dataset(None,
+connector)``, the legacy shared ``raw_<connector>`` - and never to a hardcoded
 tenant-unaware literal. The DB-backed gate resolves the target schema per
 client through the same helper (``raw_<connector>_<client_id>`` when a
 ``client_id`` is given) via :func:`resolve_check_schema`.
@@ -107,7 +107,7 @@ class TableCheck:
 # just another TableCheck over the foreign daily table (parametrization proven
 # in tests/test_freeze_regression.py with foreign shapes). The schema is the
 # naming helper's DEFAULT SCOPE (raw_dataset(None, connector) -> legacy shared
-# ``raw_<connector>``) — E-R3: no tenant-unaware hardcoded raw schema.
+# ``raw_<connector>``) - E-R3: no tenant-unaware hardcoded raw schema.
 CONNECTOR_CHECKS: dict[str, TableCheck] = {
     "instagram": TableCheck(
         connector="instagram",
@@ -125,7 +125,7 @@ def resolve_check_schema(check: TableCheck, client_id: str | None = None) -> str
 
     With a ``client_id`` the check scopes to that tenant's dataset
     (``raw_<connector>_<client_id>``); with ``None`` it stays on the default
-    scope — the legacy shared ``raw_<connector>`` the check was wired for.
+    scope - the legacy shared ``raw_<connector>`` the check was wired for.
     """
     return raw_dataset(client_id, check.connector)
 
@@ -245,7 +245,7 @@ def assert_no_total_value_cols(
     """Separation guard (IG6-R2): tv-only names present among ``cols``.
 
     Name kept from design D9's contract. It does NOT raise: it returns the
-    offender list so the runner aggregates it into the report — a non-empty
+    offender list so the runner aggregates it into the report - a non-empty
     result IS the failure, and callers express it via ``report.ok``.
     """
     present = set(cols)

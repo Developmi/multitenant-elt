@@ -174,7 +174,7 @@ TOTAL_VALUE_COMMON_METRICS: tuple[str, ...] = (
 )
 # Gated total_value metrics (IG3-R1). Live probe: profile_links_taps answers
 # value 0 ONLY in the current window (max_history 0) and follows_and_unfollows
-# is empty even when eligible — both are optional: an empty/absent dataset
+# is empty even when eligible - both are optional: an empty/absent dataset
 # stores NULL and never aborts (obs #537 #4/#5/#7).
 TOTAL_VALUE_GATED_METRICS: tuple[str, ...] = (
     "follows_and_unfollows",
@@ -217,7 +217,7 @@ def _parse_total_values(data, metrics):
 def _fetch_reach_by_date(base_url, since_ts, until_ts, access_token, context):
     """Fetch one 30-day window of reach (time_series). Returns dict[date]->value.
 
-    One call per window; no total_value metric is requested or parsed here —
+    One call per window; no total_value metric is requested or parsed here -
     window-scoped scalars live in the totals resource (IG1-R3).
     """
     params_ts = {
@@ -242,7 +242,7 @@ def _fetch_reach_by_date(base_url, since_ts, until_ts, access_token, context):
 def _fetch_account_followers_count(base_url, access_token, context):
     """Account node followers_count (one call, node fields) for the >=100 gate.
 
-    IG3-R1/D5: the gate value comes from the API response itself — no extra
+    IG3-R1/D5: the gate value comes from the API response itself - no extra
     gating call and no dependency on the business_profile resource.
     """
     params = {"fields": "followers_count", "access_token": access_token}
@@ -257,7 +257,7 @@ def _totals_windows(now, horizon_days):
     ``since_ts``/``until_ts`` plus the row identity ``date_start`` (inclusive
     first day) and ``date_end`` (inclusive last day = ``until_ts`` minus one
     day, so the partial current day is never included). Returns newest-first
-    windows (offset 0, 30, ...) — empty when ``horizon_days <= 0``.
+    windows (offset 0, 30, ...) - empty when ``horizon_days <= 0``.
     """
     if horizon_days <= 0:
         return []
@@ -332,7 +332,7 @@ def _fetch_gated_total(insights_url, access_token, window, metric, context):
 
     Only invoked for the current window of an eligible account (probe: the gated
     endpoints answer, possibly empty, in the current window only). An empty
-    ``data: []`` returns None — never 0 (IG3-R2); API errors abort (design D4
+    ``data: []`` returns None - never 0 (IG3-R2); API errors abort (design D4
     parity: an error where the endpoint is expected to answer is a real fault).
     """
     params = {
@@ -420,12 +420,12 @@ def get_insights(
     Window-scoped ``total_value`` metrics moved to ``get_insights_totals``:
     this resource yields exactly ``{report_date, reach, follower_count}``, so no
     scalar can fan out over dates (IG1-R2) and no total_value column exists
-    (IG1-R3). ``reach`` merges per date from its own window — no cross-window
+    (IG1-R3). ``reach`` merges per date from its own window - no cross-window
     overwrite fabricates data (Scenario 1.2).
 
     SDD-D archive seam (D1/G4): when ``capture`` (a list, default None) is
-    passed, the follower series rows — only where the API answered
-    ``follower_count`` (the trailing 30 days; older dates are NULL) — are
+    passed, the follower series rows - only where the API answered
+    ``follower_count`` (the trailing 30 days; older dates are NULL) - are
     appended pre-yield for the post-run archiver (CATCH-R3: no NULLs archived).
     """
     insights_url = f"{INSTAGRAM_API_BASE}/{instagram_business_id}/insights"
@@ -496,15 +496,15 @@ def get_insights_totals(
     ``insights_totals__breakdowns`` (design D3; existing child-table pattern).
 
     SDD-D archive seam (D1): when ``capture`` (a list, default None) is passed,
-    each window row is appended pre-yield — window identity plus its nested
-    breakdown children — so the post-run archiver can persist the row before
+    each window row is appended pre-yield - window identity plus its nested
+    breakdown children - so the post-run archiver can persist the row before
     the live replace evicts it (ARC-R2; zero extra API calls).
     """
     base_url = f"{INSTAGRAM_API_BASE}/{instagram_business_id}"
     insights_url = f"{base_url}/insights"
     context = f"instagram {instagram_business_id}"
 
-    # Gate once per run from the account node the API itself reports (D5) —
+    # Gate once per run from the account node the API itself reports (D5) -
     # no extra gating request.
     followers_count = _fetch_account_followers_count(base_url, access_token, context)
     eligible = followers_count is not None and int(followers_count) >= FOLLOWERS_GATE
@@ -660,7 +660,7 @@ def main():
     )
     insights_days_back = connector.get("insights_days_back", 729)
 
-    # SDD-D (D1): capture this run's own rows in memory while dlt extracts —
+    # SDD-D (D1): capture this run's own rows in memory while dlt extracts -
     # zero extra API calls (ARC-R2/NFR-2). The post-run archiver then persists
     # them before the live replace evicts history (totals >90d, follower >30d).
     capture: dict[str, list[dict[str, Any]]] = {"totals": [], "follower": []}

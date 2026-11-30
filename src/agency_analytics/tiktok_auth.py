@@ -177,7 +177,7 @@ def exchange_code_for_tokens(
         raise TikTokAuthError(f"TikTok token exchange failed: {msg}")
     if err and isinstance(err, str):
         desc = payload.get("error_description", "")
-        raise TikTokAuthError(f"TikTok token exchange failed: {err} — {desc}")
+        raise TikTokAuthError(f"TikTok token exchange failed: {err} - {desc}")
 
     token_data = payload.get("data", payload)
     if not isinstance(token_data, dict) or "refresh_token" not in token_data:
