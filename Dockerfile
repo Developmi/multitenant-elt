@@ -10,8 +10,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 # OCI build metadata. Defaults keep a plain `docker build` working; CI (see
-# .github/workflows/docker-build-scan-sign.yml) overrides them from the
-# GitHub context via --build-arg.
+# .github/workflows/build.yml) overrides them from the GitHub context via
+# --build-arg.
 ARG SOURCE=https://github.com/Developmi/multitenant-elt
 ARG REVISION=""
 ARG CREATED=""
