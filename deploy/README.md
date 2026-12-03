@@ -1,6 +1,6 @@
 # Standalone Production Deployment Guide
 
-This directory provides the standalone deployment bundle for running `multitenant-elt` in production without cloning the application source code or installing local Python tooling. It uses the pre-built, signed container image from GitHub Container Registry (`ghcr.io/developmi/multitenant-elt:v2.2.0`).
+This directory provides the standalone deployment bundle for running `multitenant-elt` in production without cloning the application source code or installing local Python tooling. It uses the pre-built, signed container image from GitHub Container Registry (`ghcr.io/developmi/multitenant-elt:v2.2.1`).
 
 > [!IMPORTANT]
 > **Supported Distributions:** This production architecture and its systemd units have been validated and battle-tested exclusively on **Debian 12 (Bookworm)** and **Ubuntu 22.04 LTS (Jammy)**, matching the [Developmi Hardened](https://github.com/Developmi/hardened) Layer 1 OS baseline. Deploying on any other distribution (such as Arch Linux, Fedora, Alpine Linux as host OS, or RHEL) is considered **experimental** and may require manual adjustments to paths, permissions, or systemd sandboxing policies.

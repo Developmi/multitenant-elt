@@ -24,7 +24,7 @@ For bare-metal and VPS hosts adhering to strict security baselines (such as [Dev
 Instead, use the self-contained bundle in [`deploy/`](../deploy/README.md):
 1. **Persistent Database**: Only PostgreSQL 16 Alpine runs continuously via `deploy/compose.prod.yaml` (`docker compose -f compose.prod.yaml up -d`), self-initialized with `deploy/init.sql`.
 2. **Mode A (Manual & Ad-hoc Operations)**: Run on-demand pipelines, auth wizards (`auth tiktok`, `auth meta`), or dbt models with `deploy/run.sh` or `docker compose run --rm pipeline`.
-3. **Mode B (Automated Ephemeral Execution)**: A host `systemd.timer` wakes up once per night and executes an ephemeral container (`docker run --rm ... ghcr.io/developmi/multitenant-elt:v2.2.0 pipeline`), immediately freeing memory upon completion.
+3. **Mode B (Automated Ephemeral Execution)**: A host `systemd.timer` wakes up once per night and executes an ephemeral container (`docker run --rm ... ghcr.io/developmi/multitenant-elt:v2.2.1 pipeline`), immediately freeing memory upon completion.
 4. **NIST AU-2 / AU-12 Logging**: Output streams natively to `journald` (`journalctl -u multitenant-elt.service`).
 5. **No Docker Socket Mounting**: Avoids running third-party schedulers (e.g. Ofelia) that require `/var/run/docker.sock`, preventing CIS Docker Benchmark 5.31 violations.
 
@@ -70,7 +70,7 @@ The container ships with an autonomous entrypoint (`/usr/local/bin/docker-entryp
 docker run --rm \
   --env-file .env \
   -v $(pwd)/clients:/app/clients:ro \
-  ghcr.io/developmi/multitenant-elt:v2.2.0 \
+  ghcr.io/developmi/multitenant-elt:v2.2.1 \
   pipeline --help
 ```
 
@@ -80,7 +80,7 @@ docker run --rm \
   --network agency_internal_net \
   --env-file .env \
   -v $(pwd)/clients:/app/clients:ro \
-  ghcr.io/developmi/multitenant-elt:v2.2.0 \
+  ghcr.io/developmi/multitenant-elt:v2.2.1 \
   connector facebook --client nike
 ```
 
@@ -89,7 +89,7 @@ docker run --rm \
 docker run --rm \
   --network agency_internal_net \
   --env-file .env \
-  ghcr.io/developmi/multitenant-elt:v2.2.0 \
+  ghcr.io/developmi/multitenant-elt:v2.2.1 \
   dbt build --select tag:nike
 ```
 
@@ -99,8 +99,8 @@ docker run --rm \
 
 New production releases are automated via GitHub Actions:
 1. Ensure all quality gates pass: `make quality`.
-2. Tag a new semantic version (e.g., `git tag v2.2.0`).
-3. Push the tag: `git push origin v2.2.0`.
+2. Tag a new semantic version (e.g., `git tag v2.2.1`).
+3. Push the tag: `git push origin v2.2.1`.
 4. The `.github/workflows/build.yml` workflow automatically:
    - Builds `linux/amd64` and `linux/arm64` images.
    - Executes vulnerability gate with Trivy (`--severity CRITICAL,HIGH --exit-code 1`).
