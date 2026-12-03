@@ -279,7 +279,7 @@ the pipeline container - its guard is a dedicated read-only DB role
 
 ### Use a published image (`vX` tags)
 
-Once a `vX` tag exists on GitHub, the `docker-build-scan-sign` workflow publishes a
+Once a `vX` tag exists on GitHub, the `build` workflow (`.github/workflows/build.yml`) publishes a
 multi-arch image to `ghcr.io/developmi/multitenant-elt`. Consumers can then
 pull and run it without building locally:
 

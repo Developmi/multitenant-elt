@@ -38,4 +38,25 @@ EOF
     exit 0
 fi
 
+COSIGN_BIN=""
+if [ -x "../tools/bin/cosign" ]; then
+    COSIGN_BIN="../tools/bin/cosign"
+elif command -v cosign >/dev/null 2>&1; then
+    COSIGN_BIN="$(command -v cosign)"
+else
+    echo "ERROR: cosign is required to verify the pipeline image before execution." >&2
+    exit 1
+fi
+
+PIPELINE_IMAGE="$(awk '/^  pipeline:/,/^[^ ]/{if ($1 == "image:") {print $2; exit}}' compose.prod.yaml)"
+if [ -z "${PIPELINE_IMAGE}" ]; then
+    echo "ERROR: could not resolve pipeline image from compose.prod.yaml" >&2
+    exit 1
+fi
+
+"${COSIGN_BIN}" verify \
+    --certificate-identity-regexp '^https://github\.com/Developmi/multitenant-elt/\.github/workflows/build\.yml@refs/(heads/main|tags/v.*)$' \
+    --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
+    "${PIPELINE_IMAGE}" >/dev/null
+
 exec docker compose -f compose.prod.yaml run --rm pipeline "$@"
