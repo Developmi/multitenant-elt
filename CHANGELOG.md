@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.1] - 2026-12-02
+
+### Security
+
+- **Consumer Image Verification (`deploy/run.sh`)**: Added fail-closed `cosign verify` pre-flight (certificate identity regexp on `.github/workflows/build.yml` and OIDC issuer `https://token.actions.githubusercontent.com`) before running the production container.
+- **Container Digest Updates**: Bumped `services/metabase/compose.yaml` to `metabase/metabase:v0.65.8@sha256:6ae46d8f7719fd38098cdd79183ded16efe364a74b877dbccad4557396cb32a4` (eliminating 8 CRITICAL CVEs) and pinned `postgres:16-alpine` by `@sha256:` digest in `tests/docker/wipe-sim/compose.yaml`.
+
+### Changed
+
+- **Documentation & Release Alignment**: Updated `Dockerfile`, `README.md`, `deploy/README.md`, and `docs/production-deployment.md` to reference `.github/workflows/build.yml` and `v2.2.1`.
+
 ## [2.2.0] - 2026-11-29
 
 ### Added
