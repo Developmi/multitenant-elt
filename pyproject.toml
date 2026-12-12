@@ -17,12 +17,12 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
-    "dlt[postgres]==1.32.0",
+    "dlt[postgres]==1.33.0",
     "dbt-postgres>=1.8",
     "pyyaml==6.0.4",
     "requests>=2.31",
     "python-dotenv==1.2.4",
-    "google-auth==2.63.1",
+    "google-auth==2.63.3",
 ]
 
 [project.urls]
