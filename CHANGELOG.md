@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.2] - 2026-12-20
+
+### Security
+
+- **Base Image Digest Bump (`Dockerfile`)**: Updated `python:3.12-slim` to `sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14` (resolving Debian 13.8 `CVE-2026-124851`, `CVE-2026-136270`, and `CVE-2026-150246`) and removed the temporary `apt-get install libzstd1` workaround.
+- **H12 Accepted-Risk Exceptions (`.trivyignore.yaml`)**: Added scoped `amd64` + `arm64` entries for 4 unfixed upstream Debian 13.8 CVEs (`dpkg` `CVE-2026-91094` and `libsqlite3-0` `CVE-2026-119586`, `CVE-2026-154739`, `CVE-2026-154740`) expiring `2027-01-19`.
+
+### Changed
+
+- **Production Deploy Pin & Documentation**: Updated `deploy/compose.prod.yaml` to verified `v2.2.1` digest, reconciled `SECURITY.md` with current CVEs and the 17 active H12 entries, replaced removed `make quality` references with `make check` / `make release-ready`, documented standalone vs repo-checkout `.env` resolution in `deploy/README.md`, and aligned `.gitignore` by allowing public certificates (`*.crt`).
+
 ## [2.2.1] - 2026-12-02
 
 ### Security
