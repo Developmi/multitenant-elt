@@ -98,7 +98,7 @@ docker run --rm \
 ## 5. Release & Tagging Process
 
 New production releases are automated via GitHub Actions:
-1. Ensure all quality gates pass: `make quality`.
+1. Ensure all quality gates pass: `make check` (and `make release-ready` for security scans).
 2. Tag a new semantic version (e.g., `git tag v2.2.1`).
 3. Push the tag: `git push origin v2.2.1`.
 4. The `.github/workflows/build.yml` workflow automatically:
