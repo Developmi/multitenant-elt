@@ -171,3 +171,31 @@ vulnerabilities:
       - pkg:deb/debian/perl-base@5.40.1-6%2Bdeb13u1?arch=arm64&distro=debian-13.8
     statement: "Justification: No upstream Debian 13 fix available; perl-base is not invoked by Python ELT runtime. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-9538"
     expired_at: 2026-12-29T00:00:00Z
+
+  - id: CVE-2026-91094
+    purls:
+      - pkg:deb/debian/dpkg@1.22.22?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/dpkg@1.22.22?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with read_only rootfs and cap_drop ALL does not run dpkg. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-91094"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-119586
+    purls:
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119586"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-154739
+    purls:
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-154739"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-154740
+    purls:
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-154740"
+    expired_at: 2027-01-19T00:00:00Z
