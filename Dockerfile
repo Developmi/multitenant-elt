@@ -49,7 +49,7 @@ FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0
 ARG SOURCE
 ARG REVISION
 ARG CREATED
-ARG VERSION="2.2.1"
+ARG VERSION="2.2.2"
 
 RUN groupadd --gid 1000 app && \
     useradd --uid 1000 --gid app --shell /bin/bash --create-home app
