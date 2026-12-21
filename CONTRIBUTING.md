@@ -59,7 +59,7 @@ with:
 2. Create a feature branch: `git checkout -b feat/my-feature`
 3. Run the quality gate before committing:
    ```bash
-   make quality
+   make check
    ```
 4. Open a Pull Request against `main`
 5. Reference any related issues

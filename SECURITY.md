@@ -14,11 +14,18 @@ The project enforces proactive supply chain security with Trivy, Syft, and Cosig
 
 | CVE / Identifier | Affected Component | Status | Mitigation Strategy |
 |---|---|:---:|---|
-| **CVE-2026-109518** | Debian 13.7 `apt` / `libapt-pkg7.0` | Mitigated | Runtime package upgrade in Dockerfile until upstream `python:3.12-slim` rebuilds. |
-| **CVE-2026-27464** | Metabase `< 0.57.13` | Mitigated | Image pinned by multi-arch OCI SHA256 digest to `v0.57.13`. |
+| **CVE-2026-124851** | Debian 13.8 `libzstd1` | Mitigated | Resolved by bumping `python:3.12-slim` digest (`sha256:d3483490...`) in [Dockerfile](Dockerfile). |
+| **CVE-2026-136270** | Debian 13.8 `libc6` / `libc-bin` | Mitigated | Resolved by bumping `python:3.12-slim` digest (`sha256:d3483490...`) in [Dockerfile](Dockerfile). |
+| **CVE-2026-150246** | Debian 13.8 `login.defs` / `passwd` | Mitigated | Resolved by bumping `python:3.12-slim` digest (`sha256:d3483490...`) in [Dockerfile](Dockerfile). |
+| **CVE-2026-109518** | Debian 13.7 `apt` / `libapt-pkg7.0` | Mitigated (historical) | Resolved by rebasing `python:3.12-slim` to Debian 13.8. |
+| **CVE-2026-27464** | Metabase `< 0.57.13` | Mitigated | Image pinned by multi-arch OCI SHA256 digest to `v0.65.8` in [services/metabase/compose.yaml](services/metabase/compose.yaml). |
 | **GHSA-6q48-6c7w-9gw2** | `certifi` | Mitigated | Upgraded to `>= 2026.10.23` in `uv.lock`. |
 | **CVE-2026-114145** | `gitpython` | Mitigated | Upgraded to `>= 3.2.1` in `uv.lock`. |
 | **CVE-2026-114613** | `msgpack` | Mitigated | Upgraded to `>= 1.2.4` in `uv.lock`. |
+
+### Active Accepted-Risk Exceptions (H12 Policy)
+
+Unfixed upstream Debian 13.8 OS CVEs in `python:3.12-slim` are tracked in [.trivyignore.yaml](.trivyignore.yaml) with scoped `purls`, justifications, owner, upstream advisory links, and a 30-day maximum expiry window (validated by `make check-exceptions`). The current 17 entries expire on `2026-12-29` (13 entries) and `2027-01-19` (4 entries: `dpkg` `CVE-2026-91094` and `libsqlite3-0` `CVE-2026-119586`, `CVE-2026-154739`, `CVE-2026-154740`) and are reviewed on base image digest bumps.
 
 ## Reporting a vulnerability
 

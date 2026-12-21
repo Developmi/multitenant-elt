@@ -63,6 +63,8 @@ chmod +x /opt/agency/run.sh
 ```
 
 ### 3. Configure Environment & Clients
+In standalone deployments, `compose.prod.yaml` reads `/opt/agency/.env` (single root of the deployment bundle); when run directly from a repository checkout, it falls back to the repository-root `../.env`.
+
 ```bash
 # Create and secure .env (set POSTGRES_PASSWORD, TELEGRAM credentials, etc.)
 cp .env.example /opt/agency/.env

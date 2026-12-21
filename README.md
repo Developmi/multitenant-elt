@@ -328,7 +328,7 @@ make test               # Run all tests (548 passed, 1 skipped)
 make lint               # ruff check
 make typecheck          # mypy
 make test-security      # Trivy vulnerability & secret scan
-make quality            # Full gate: lint-all + test + test-security
+make check              # Pre-push gate: lint + test + compose-config
 make release-ready      # Pre-release verification gate
 ```
 
