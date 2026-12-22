@@ -16,7 +16,7 @@
 
 </div>
 
-**Multi-tenant marketing data pipeline** - sovereign data stack (`dlt` + `dbt` + PostgreSQL 16 / ClickHouse + Metabase): extract data from 10 ad and social platforms, transform it into clean metrics, and visualize it in Metabase. Built for digital agencies managing multiple clients.
+**Multi-tenant marketing data pipeline** - sovereign data stack (`dlt` + `dbt` + PostgreSQL 16 + Metabase): extract data from 10 ad and social platforms, transform it into clean metrics, and visualize it in Metabase. Built for digital agencies managing multiple clients.
 
 ```mermaid
 mindmap
@@ -37,7 +37,7 @@ mindmap
     Stack
       dlt
       dbt Core
-      PostgreSQL 16 / ClickHouse
+      PostgreSQL 16
       Metabase
 ```
 
@@ -82,11 +82,11 @@ mindmap
 - **10 data connectors**: Meta Ads, TikTok Ads, Google Ads, Facebook Pages, Instagram Business, TikTok Organic, YouTube Data, Pinterest, GA4, GTM
 - **Honest status tracking**: See [Connector status](#-connector-status) for which integrations are tested live (8/10) vs. code-complete only (2/10)
 - **Multi-tenant by design**: per-client raw namespaces and dbt output schemas (`raw_<connector>_<client_id>` / `client_<client_id>`), YAML client config, shared observability
-- **Data contracts & Schema integrity**: Multi-layer contract validation - YAML client configurations validated via strict type and schema contracts (`client_config.py`, providing Pydantic-compatible data contracts with zero external overhead), raw ingestion schema typing enforced by `dlt`, and relational models verified by 75+ `dbt` tests
+- **Data contracts & Schema integrity**: Multi-layer contract validation - YAML client configurations validated via strict type and schema contracts (`client_config.py`, plain-Python validation with no extra dependency), raw ingestion schema typing enforced by `dlt`, and relational models verified by 75+ `dbt` tests
 - **No-code connector config**: Add/remove platforms per client via YAML, no code changes
 - **Pipeline orchestration**: Native Python engine (`pipeline_runner.py`), dynamic client execution plans, database run step metrics, health checks, and Telegram alerts
 - **dbt transformations**: 28 staging models → intermediate → marts (36 models total)
-- **Quality gate**: 549 tests (548 passed, 1 skipped), ruff linting, mypy type checking, Trivy security scan
+- **Quality gate**: 559 tests (558 passed, 1 skipped), ruff linting, mypy type checking, Trivy security scan
 - **Docker native**: Isolated services, two Docker networks, no vendor lock-in
 
 ---
@@ -107,7 +107,7 @@ mindmap
 > **Modeled Estimate Methodology**:
 > The ~98% OpEx reduction is an engineering modeled estimate comparing a typical agency workload across 10 platforms and 2–5 active clients (~100k–500k monthly rows ingested):
 > - **Managed Cloud baseline**: Combines commercial ELT pricing (Fivetran tier pricing based on Monthly Active Rows), managed cloud warehouse (Google BigQuery storage & on-demand query compute), and enterprise BI seat licensing (Looker/Tableau at $300/user/mo for agency analysts), plus serverless compute (AWS ECS / Cloud Run).
-> - **Sovereign stack baseline**: Replaces per-row and per-seat fees by running self-hosted `dlt` extraction, PostgreSQL 16 / ClickHouse warehouse storage, `dbt Core`, and Metabase Open Source on dedicated VPS / Bare Metal infrastructure (e.g., Hetzner Cloud or Contabo at $15–$35/month).
+> - **Sovereign stack baseline**: Replaces per-row and per-seat fees by running self-hosted `dlt` extraction, PostgreSQL 16 warehouse storage, `dbt Core`, and Metabase Open Source on dedicated VPS / Bare Metal infrastructure (e.g., Hetzner Cloud or Contabo at $15–$35/month).
 > - **Boundary**: Direct recurring SaaS/cloud infrastructure run-rate only; excludes internal staff development and maintenance hours.
 
 ---
@@ -182,7 +182,7 @@ make docker-up-all     # Start Postgres, Pipeline, and Metabase (opt-in profile)
 
 ```bash
 make setup-env        # Ensure .env exists
-make test             # 548 passed, 1 skipped
+make test             # 558 passed, 1 skipped
 
 # Run full Python E2E pipeline:
 make pipeline
@@ -207,8 +207,8 @@ and connect the `metabase_reader` Postgres user.
 ## 🏗️ Architecture
 
 - **Ingestion**: Each platform has a standalone dlt script with exponential backoff, rate-limit handling, and token-expiry detection; every run targets a per-client raw dataset (`raw_<connector>_<client_id>`, full replace per tenant)
-- **Data contracts**: Client configuration and tenant schemas follow strict contract definitions (`client_config.py` per-connector schema specifications with Pydantic-compatible data contracts), preventing invalid client configs before ingestion starts
-- **Storage & Warehouse**: Dual-engine analytical design - currently deployed with **PostgreSQL 16** (per-client raw schemas `raw_<connector>_<client_id>`, staging, and transformed `client_<id>` marts) with architectural alignment for **ClickHouse** analytical warehouse ingestion via dlt destination adapters, matching Developmi's sovereign data platform stack (`dlt + dbt + ClickHouse + Metabase`)
+- **Data contracts**: Client configuration and tenant schemas follow strict contract definitions (`client_config.py` per-connector schema specifications validated in plain Python; Pydantic is only used internally by `dbt Core`), preventing invalid client configs before ingestion starts
+- **Storage & Warehouse**: **PostgreSQL 16** (per-client raw schemas `raw_<connector>_<client_id>`, staging, and transformed `client_<id>` marts). A ClickHouse destination is planned but not implemented; see [ROADMAP.md](ROADMAP.md)
 - **Transformation**: dbt with multi-tenant routing - `generate_schema_name` sends tenant models to `client_<id>` and sources.yml jinja resolves each client's own raw namespace
 - **Visualization**: Metabase (opt-in compose profile) connected as `metabase_reader`, a read-only Postgres role that only exists when `METABASE_READER_ENABLED=true`
 - **Orchestration**: Native Python orchestrator (`multitenant-elt pipeline`) executed directly, via `make pipeline`, or nightly via cron wrapper `./scripts/pipeline.sh`; validates Docker health, dynamically executes client plans, tracks run steps in PostgreSQL, and sends Telegram summaries
@@ -240,7 +240,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for full design.
 │   ├── pipeline.sh
 │   └── setup-networks.sh
 │
-├── tests/                          # 549 unit & integration tests (548 passed, 1 skipped)
+├── tests/                          # 559 unit & integration tests (558 passed, 1 skipped)
 ├── .env.example
 ├── pyproject.toml
 └── .gitignore
@@ -324,7 +324,7 @@ See [.env.example](.env.example) for the full list of environment variables.
 ## 🧪 Tests & Quality Gate
 
 ```bash
-make test               # Run all tests (548 passed, 1 skipped)
+make test               # Run all tests (558 passed, 1 skipped)
 make lint               # ruff check
 make typecheck          # mypy
 make test-security      # Trivy vulnerability & secret scan

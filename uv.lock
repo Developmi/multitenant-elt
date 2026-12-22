@@ -1067,12 +1067,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dbt-postgres", specifier = ">=1.8" },
+    { name = "dbt-postgres", specifier = "==1.11.0" },
     { name = "dlt", extras = ["postgres"], specifier = "==1.32.0" },
     { name = "google-auth", specifier = "==2.63.1" },
     { name = "python-dotenv", specifier = "==1.2.4" },
     { name = "pyyaml", specifier = "==6.0.4" },
-    { name = "requests", specifier = ">=2.31" },
+    { name = "requests", specifier = "==2.34.2" },
 ]
 
 [package.metadata.requires-dev]

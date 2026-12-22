@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Documentation accuracy**: Removed the ClickHouse destination from the advertised stack (it is roadmap-only) and stopped presenting Pydantic as a project contract; it is only a transitive dependency of dbt Core. Client contracts are validated in plain Python (`client_config.py`).
+- **Systemd unit**: The nightly service pinned the stale `v2.1.0` image; it now matches `deploy/compose.prod.yaml`.
+- **Tests**: The TikTok wizard tests no longer read locally stored credentials, so they cannot block on a real OAuth callback server.
+
+### Added
+
+- **Failure notification**: `multitenant-elt-failure.service` is triggered through `OnFailure=` and logs a `crit` journal entry that points to the pipeline-failure runbook.
+
+### Changed
+
+- **Dependencies**: `dbt-postgres` and `requests` are now exact pins, matching the locked versions.
+
 ## [2.2.2] - 2026-12-20
 
 ### Security

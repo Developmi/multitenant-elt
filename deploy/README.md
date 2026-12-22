@@ -15,6 +15,7 @@ This directory provides the standalone deployment bundle for running `multitenan
 | `run.sh` | Manual execution CLI wrapper | Frictionless one-command runner for operators to trigger ad-hoc pipelines, auth wizards (`auth tiktok`, `auth meta`), or `dbt` tests in an ephemeral container. |
 | `init.sql` | PostgreSQL initial bootstrap script | Mounted into `/docker-entrypoint-initdb.d/01-init.sql`. Automatically executed **only once** on a fresh database to create the pipeline observability tables (`public.pipeline_runs` and `public.pipeline_run_steps`). |
 | `systemd/multitenant-elt.service` | Host oneshot execution unit | Triggers the ephemeral container automatically and streams execution logs to `journald`. |
+| `systemd/multitenant-elt-failure.service` | Failure hook | Started by `OnFailure=`; writes a `crit` entry to `journald` that points to the pipeline-failure runbook. |
 | `systemd/multitenant-elt.timer` | Host scheduler | Wakes up nightly at 03:00 AM with randomized jitter to run the service. |
 
 ---
@@ -119,6 +120,7 @@ To schedule automatic nightly runs without third-party schedulers or host pollut
 # Copy systemd units to host
 sudo cp deploy/systemd/multitenant-elt.service /etc/systemd/system/
 sudo cp deploy/systemd/multitenant-elt.timer /etc/systemd/system/
+sudo cp deploy/systemd/multitenant-elt-failure.service /etc/systemd/system/
 
 # Reload systemd and enable timer
 sudo systemctl daemon-reload

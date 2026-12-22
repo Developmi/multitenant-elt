@@ -3,6 +3,7 @@ Description=Multi-tenant ELT Pipeline Run (Ephemeral Container)
 Documentation=https://github.com/Developmi/multitenant-elt
 Requires=docker.service
 After=docker.service
+OnFailure=multitenant-elt-failure.service
 
 [Service]
 Type=oneshot
@@ -12,7 +13,7 @@ ExecStart=/usr/bin/docker run --rm \
   --network agency_internal_net \
   --env-file /opt/agency/.env \
   -v /opt/agency/clients:/app/clients:ro \
-  ghcr.io/developmi/multitenant-elt:v2.1.0 \
+  ghcr.io/developmi/multitenant-elt:v2.2.1 \
   pipeline
 StandardOutput=journal
 StandardError=journal

@@ -1,0 +1,9 @@
+[Unit]
+Description=Report a failed Multi-tenant ELT Pipeline run
+Documentation=https://github.com/Developmi/multitenant-elt/blob/main/docs/runbooks/pipeline-failure.md
+
+[Service]
+Type=oneshot
+# Logs at "crit" priority so journal-based alerting (journalctl -p crit, or a log shipper) can match it.
+# Replace or extend ExecStart with your own notifier (mail, chat webhook) if you need push alerts.
+ExecStart=/usr/bin/systemd-cat -t multitenant-elt -p crit /bin/echo "Pipeline run failed; see docs/runbooks/pipeline-failure.md"
