@@ -55,3 +55,27 @@ def test_service_image_tag_matches_production_compose():
     compose = yaml.safe_load(_read("deploy/compose.prod.yaml"))
     tag = compose["services"]["pipeline"]["image"].split(":", 1)[1].split("@", 1)[0]
     assert f"ghcr.io/developmi/multitenant-elt:{tag} " in SERVICE.read_text(encoding="utf-8")
+
+
+def test_image_forces_dlt_to_use_simplejson():
+    # orjson (transitive via dlt) has unfixed CVEs; the image must never load it.
+    assert re.search(r"^\s*DLT_USE_JSON=simplejson\b", _read("Dockerfile"), re.MULTILINE)
+
+
+def test_simplejson_mode_never_imports_orjson():
+    import os
+    import subprocess
+    import sys
+
+    code = (
+        "import sys; from dlt.common import json as j; print(j.__name__, 'orjson' in sys.modules)"
+    )
+    out = subprocess.run(
+        [sys.executable, "-c", code],
+        env={**os.environ, "DLT_USE_JSON": "simplejson"},
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=True,
+    ).stdout.split()
+    assert out == ["dlt.common.json._simplejson", "False"]

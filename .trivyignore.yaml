@@ -378,3 +378,27 @@ vulnerabilities:
       - pkg:golang/stdlib@v1.24.6
     statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97053"
     expired_at: 2027-01-19T00:00:00Z
+
+# orjson (transitive dependency of dlt) has unfixed upstream CVEs through 3.13.0, the latest release.
+# The image sets DLT_USE_JSON=simplejson, so dlt never imports orjson at runtime (pinned by tests/test_repo_contracts.py).
+
+  - id: CVE-2026-120506
+    purls:
+      - pkg:pypi/orjson@3.11.9
+    statement: "Justification: out-of-bounds write when serializing nested arrays with orjson; no fixed orjson release exists (3.13.0 is affected). The image forces dlt to use simplejson through DLT_USE_JSON, so orjson is installed but never imported (verified 2026-12-22). Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-120506"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-111182
+    purls:
+      - pkg:pypi/orjson@3.11.9
+    statement: "Justification: orjson.loads() key-cache collision; no fixed orjson release exists (3.13.0 is affected). The image forces dlt to use simplejson through DLT_USE_JSON, so orjson is installed but never imported (verified 2026-12-22). Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-111182"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-146838
+    purls:
+      - pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=arm64&distro=debian-13.8
+      - pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8
+      - pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=arm64&distro=debian-13.8
+    statement: "Justification: glibc wcrtomb overflow that only triggers with the CP1255 charset, used by the yi_US locale; the base image ships only the C, C.utf8 and POSIX locales (checked 2026-12-22) and the pipeline handles UTF-8 only; no Debian 13 fix available yet. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-146838"
+    expired_at: 2027-01-19T00:00:00Z
