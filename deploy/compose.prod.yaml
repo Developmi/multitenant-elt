@@ -55,7 +55,7 @@ services:
   # Invoked only on demand: `docker compose run --rm pipeline <command>`
   pipeline:
     profiles: ["manual"]
-    image: ghcr.io/developmi/multitenant-elt:v2.2.2@sha256:f25f36834ce7cafa5427a3b8452a754e0659a7c99ba516e9233fba551168effa
+    image: ghcr.io/developmi/multitenant-elt:v2.2.3@sha256:0c1248add7c89b873ed99dbcebf22c73a7de9ab46b3547cc2add387423b3d015
     container_name: agency_pipeline_manual
     restart: "no"
     user: "1000:1000"
