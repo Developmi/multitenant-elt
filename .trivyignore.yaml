@@ -11,51 +11,29 @@ vulnerabilities:
       - pkg:deb/debian/ncurses-base@6.5%2B20250216-2?arch=all&distro=debian-13.8
       - pkg:deb/debian/ncurses-bin@6.5%2B20250216-2?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/ncurses-bin@6.5%2B20250216-2?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; interactive ncurses not used by headless ELT CLI. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-69720"
-    expired_at: 2026-12-29T00:00:00Z
-
-  - id: CVE-2026-107494
-    purls:
-      - pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
-      - pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
-      - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
-      - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
-      - pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
-      - pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available yet; track base image digest bumps. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-107494"
-    expired_at: 2026-12-29T00:00:00Z
-
-  - id: CVE-2026-124709
-    purls:
-      - pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
-      - pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
-      - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
-      - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
-      - pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=amd64&distro=debian-13.8
-      - pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available yet; track base image digest bumps. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-124709"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; interactive ncurses not used by headless ELT CLI. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-69720"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-119373
     purls:
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119373"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119373"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-119374
     purls:
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119374"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119374"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-119379
     purls:
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119379"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-119379"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-16742
     purls:
@@ -63,15 +41,15 @@ vulnerabilities:
       - pkg:deb/debian/libsystemd0@257.13-1~deb13u1?arch=arm64&distro=debian-13.8
       - pkg:deb/debian/libudev1@257.13-1~deb13u1?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/libudev1@257.13-1~deb13u1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; container runs without systemd PID 1. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-16742"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; container runs without systemd PID 1. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-16742"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-54369
     purls:
       - pkg:deb/debian/libacl1@2.3.2-2%2Bb1?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/libacl1@2.3.2-2%2Bb1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; track base image digest bumps. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-54369"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; track base image digest bumps. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-54369"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-76642
     purls:
@@ -93,8 +71,8 @@ vulnerabilities:
       - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
       - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; util-linux/mount CLI tools not invoked by pipeline. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-76642"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; util-linux/mount CLI tools not invoked by pipeline. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-76642"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-78408
     purls:
@@ -116,8 +94,8 @@ vulnerabilities:
       - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
       - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke nsenter. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78408"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke nsenter. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78408"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-78409
     purls:
@@ -139,8 +117,8 @@ vulnerabilities:
       - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
       - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke mount. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78409"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke mount. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78409"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-78410
     purls:
@@ -162,15 +140,15 @@ vulnerabilities:
       - pkg:deb/debian/mount@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
       - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/util-linux@2.41.5-0%2Bdeb13u1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke mount. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78410"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; non-root UID 1000 container with cap_drop ALL cannot invoke mount. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78410"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-9538
     purls:
       - pkg:deb/debian/perl-base@5.40.1-6%2Bdeb13u1?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/perl-base@5.40.1-6%2Bdeb13u1?arch=arm64&distro=debian-13.8
-    statement: "Justification: No upstream Debian 13 fix available; perl-base is not invoked by Python ELT runtime. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-9538"
-    expired_at: 2026-12-29T00:00:00Z
+    statement: "Justification: No upstream Debian 13 fix available; perl-base is not invoked by Python ELT runtime. Extended 2026-12-22: still no Debian 13 fix in the Trivy DB of that date, base image already on the latest digest. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-9538"
+    expired_at: 2027-01-19T00:00:00Z
 
   - id: CVE-2026-91094
     purls:
@@ -198,4 +176,205 @@ vulnerabilities:
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=amd64&distro=debian-13.8
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
     statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-154740"
+    expired_at: 2027-01-19T00:00:00Z
+
+# Compose base images with no patched rebuild yet: postgres:16-alpine (gosu built with Go 1.24.6, busybox) and metabase (busybox).
+# Accepted 2026-12-22 until 2027-01-19; re-check when upstream publishes a rebuilt digest.
+  - id: CVE-2025-61726
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-61726"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2025-61729
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-61729"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2025-68121
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: crypto/tls session resumption flaw that needs a mutated tls.Config; gosu (2026-12-22 binary analysis) contains no crypto/tls Conn, Config, Dial or Server symbols and only uses moby/sys/user plus exec to drop privileges at container start, so the vulnerable code is not reachable. Upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-68121"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-111943
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-111943"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-124747
+    purls:
+      - pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1
+      - pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1
+      - pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1
+    statement: "Justification: busybox applets (wget, ftp, ssl_client) are never invoked by the container entrypoint; Alpine ships the fix but the upstream image has not been rebuilt. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-124747"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-25679
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-25679"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-27145
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-27145"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-32280
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-32280"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-32281
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-32281"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-32283
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-32283"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-33811
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-33811"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-33814
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-33814"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-33818
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-33818"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-38754
+    purls:
+      - pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64&distro=3.24.4
+    statement: "Justification: busybox applets (wget, ftp, ssl_client) are never invoked by the container entrypoint; Alpine ships the fix but the upstream image has not been rebuilt. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-38754"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-39820
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-39820"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-39821
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-39821"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-39822
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-39822"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-39836
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-39836"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-42499
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-42499"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-42504
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-42504"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56853
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56853"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56858
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56858"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56859
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56859"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56860
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56860"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56862
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56862"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-78667
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78667"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-78669
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78669"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97031
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97031"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97044
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97044"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97048
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97048"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97049
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97049"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97053
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97053"
     expired_at: 2027-01-19T00:00:00Z

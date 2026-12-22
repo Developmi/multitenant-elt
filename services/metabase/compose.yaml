@@ -4,7 +4,7 @@ services:
     # Multi-tenancy-real (spec F-R1, design D9): Metabase is OPT-IN via compose
     # profile. Without `--profile metabase` the service does not exist (F-S1);
     # the profile activates it (F-S2). Image PINNED by multi-arch OCI digest.
-    image: metabase/metabase:v0.65.8@sha256:6ae46d8f7719fd38098cdd79183ded16efe364a74b877dbccad4557396cb32a4
+    image: metabase/metabase:v0.65.10@sha256:3da2a28f292503bd9f94b9a10f02a903ff670aababdf620b18dcabb613cd0a5b
     profiles: ["metabase"]
     container_name: agency_metabase
     restart: unless-stopped

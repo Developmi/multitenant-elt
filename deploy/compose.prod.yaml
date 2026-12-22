@@ -7,7 +7,7 @@
 
 services:
   postgres:
-    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     container_name: agency_postgres
     restart: unless-stopped
     read_only: true
@@ -55,7 +55,7 @@ services:
   # Invoked only on demand: `docker compose run --rm pipeline <command>`
   pipeline:
     profiles: ["manual"]
-    image: ghcr.io/developmi/multitenant-elt:v2.2.1@sha256:a03f145bd3f7d86532f61aa33b64e8e38325a28a83440c322f3540043f24e85d
+    image: ghcr.io/developmi/multitenant-elt:v2.2.2@sha256:f25f36834ce7cafa5427a3b8452a754e0659a7c99ba516e9233fba551168effa
     container_name: agency_pipeline_manual
     restart: "no"
     user: "1000:1000"

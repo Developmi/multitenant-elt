@@ -64,3 +64,10 @@ def prevent_webbrowser_open(monkeypatch):
     monkeypatch.setattr(webbrowser, "open", lambda *args, **kwargs: True)
     monkeypatch.setattr(webbrowser, "open_new", lambda *args, **kwargs: True)
     monkeypatch.setattr(webbrowser, "open_new_tab", lambda *args, **kwargs: True)
+
+
+@pytest.fixture(autouse=True)
+def isolate_tiktok_credentials(monkeypatch):
+    """Drop TikTok credentials loaded from a local .env so tests never start a real OAuth flow."""
+    for name in [n for n in os.environ if n.startswith("TIKTOK_ORGANIC_")]:
+        monkeypatch.delenv(name)

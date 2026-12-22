@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.3] - 2026-12-22
+
+### Fixed
+
+- **Documentation accuracy**: Removed the ClickHouse destination from the advertised stack (it is roadmap-only) and stopped presenting Pydantic as a project contract; it is only a transitive dependency of dbt Core. Client contracts are validated in plain Python (`client_config.py`).
+- **Systemd unit**: The nightly service pinned the stale `v2.1.0` image; it now matches `deploy/compose.prod.yaml`.
+- **Tests**: The TikTok wizard tests no longer read locally stored credentials, so they cannot block on a real OAuth callback server.
+
+### Added
+
+- **Failure notification**: `multitenant-elt-failure.service` is triggered through `OnFailure=` and logs a `crit` journal entry that points to the pipeline-failure runbook.
+
+### Security
+
+- **Accepted upstream findings until 2027-01-19**: 32 CVEs in the `postgres:16-alpine` (`gosu` built with Go 1.24.6, `busybox`) and Metabase (`busybox`) compose images, with no patched upstream rebuild yet. Each exception records why the vulnerable code is unreachable, including `CVE-2025-68121` (no `crypto/tls` usage in `gosu`).
+
+- **Debian exceptions extended to 2027-01-19**: 11 unfixed Debian 13.8 findings in `python:3.12-slim` remain without a patched package; the two OpenSSL entries (`CVE-2026-107494`, `CVE-2026-124709`) no longer match the image and were removed.
+
+### Changed
+
+- **Dependencies**: `dbt-postgres` and `requests` are now exact pins, matching the locked versions.
+- **Deployment pins**: The production compose file and the nightly unit now use the signed `v2.2.2` image (signature verified against the build workflow identity); `postgres:16-alpine` and Metabase (`v0.65.10`) moved to newer digests that remove the fixable Alpine findings.
+
 ## [2.2.2] - 2026-12-20
 
 ### Security

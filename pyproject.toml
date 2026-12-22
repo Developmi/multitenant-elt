@@ -1,7 +1,7 @@
 [project]
 name = "multitenant-elt"
-version = "2.2.2"
-description = "Multi-tenant ELT pipeline with dlt and dbt Core: 10 platform connectors, per-tenant schema isolation on PostgreSQL 16, Pydantic contracts, and Metabase dashboards."
+version = "2.2.3"
+description = "Multi-tenant ELT pipeline with dlt and dbt Core: 10 platform connectors, per-tenant schema isolation on PostgreSQL 16, strict per-client YAML contracts, and Metabase dashboards."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
@@ -18,9 +18,9 @@ classifiers = [
 ]
 dependencies = [
     "dlt[postgres]==1.32.0",
-    "dbt-postgres>=1.8",
+    "dbt-postgres==1.11.0",
     "pyyaml==6.0.4",
-    "requests>=2.31",
+    "requests==2.34.2",
     "python-dotenv==1.2.4",
     "google-auth==2.63.1",
 ]

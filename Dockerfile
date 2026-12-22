@@ -49,7 +49,7 @@ FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0
 ARG SOURCE
 ARG REVISION
 ARG CREATED
-ARG VERSION="2.2.2"
+ARG VERSION="2.2.3"
 
 RUN groupadd --gid 1000 app && \
     useradd --uid 1000 --gid app --shell /bin/bash --create-home app
@@ -74,7 +74,7 @@ LABEL org.opencontainers.image.source="$SOURCE" \
       org.opencontainers.image.created="$CREATED" \
       org.opencontainers.image.version="$VERSION" \
       org.opencontainers.image.title="multitenant-elt" \
-      org.opencontainers.image.description="Multi-tenant ELT pipeline with dlt and dbt Core: 10 platform connectors, per-tenant schema isolation on PostgreSQL 16, Pydantic contracts, and Metabase dashboards." \
+      org.opencontainers.image.description="Multi-tenant ELT pipeline with dlt and dbt Core: 10 platform connectors, per-tenant schema isolation on PostgreSQL 16, strict per-client YAML contracts, and Metabase dashboards." \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.authors="Miguel Lozano <miguel@developmi.com>" \
       org.opencontainers.image.vendor="Developmi"
