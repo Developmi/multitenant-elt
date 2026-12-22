@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Failure notification**: `multitenant-elt-failure.service` is triggered through `OnFailure=` and logs a `crit` journal entry that points to the pipeline-failure runbook.
 
+### Security
+
+- **Accepted upstream findings until 2027-01-19**: 32 CVEs in the `postgres:16-alpine` (`gosu` built with Go 1.24.6, `busybox`) and Metabase (`busybox`) compose images, with no patched upstream rebuild yet. Each exception records why the vulnerable code is unreachable, including `CVE-2025-68121` (no `crypto/tls` usage in `gosu`).
+
 ### Changed
 
 - **Dependencies**: `dbt-postgres` and `requests` are now exact pins, matching the locked versions.

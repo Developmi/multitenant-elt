@@ -199,3 +199,204 @@ vulnerabilities:
       - pkg:deb/debian/libsqlite3-0@3.46.1-7%2Bdeb13u2?arch=arm64&distro=debian-13.8
     statement: "Justification: No upstream Debian 13 fix available; pipeline writes to PostgreSQL, not SQLite. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-154740"
     expired_at: 2027-01-19T00:00:00Z
+
+# Compose base images with no patched rebuild yet: postgres:16-alpine (gosu built with Go 1.24.6, busybox) and metabase (busybox).
+# Accepted 2026-12-22 until 2027-01-19; re-check when upstream publishes a rebuilt digest.
+  - id: CVE-2025-61726
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-61726"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2025-61729
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-61729"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2025-68121
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: crypto/tls session resumption flaw that needs a mutated tls.Config; gosu (2026-12-22 binary analysis) contains no crypto/tls Conn, Config, Dial or Server symbols and only uses moby/sys/user plus exec to drop privileges at container start, so the vulnerable code is not reachable. Upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2025-68121"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-111943
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-111943"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-124747
+    purls:
+      - pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/busybox-binsh@1.38.0-r9?arch=x86_64&distro=3.25.1
+      - pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/busybox@1.38.0-r9?arch=x86_64&distro=3.25.1
+      - pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/ssl_client@1.38.0-r9?arch=x86_64&distro=3.25.1
+    statement: "Justification: busybox applets (wget, ftp, ssl_client) are never invoked by the container entrypoint; Alpine ships the fix but the upstream image has not been rebuilt. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-124747"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-25679
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-25679"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-27145
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-27145"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-32280
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-32280"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-32281
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-32281"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-32283
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-32283"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-33811
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-33811"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-33814
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-33814"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-33818
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-33818"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-38754
+    purls:
+      - pkg:apk/alpine/busybox-binsh@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/busybox@1.37.0-r32?arch=x86_64&distro=3.24.4
+      - pkg:apk/alpine/ssl_client@1.37.0-r32?arch=x86_64&distro=3.24.4
+    statement: "Justification: busybox applets (wget, ftp, ssl_client) are never invoked by the container entrypoint; Alpine ships the fix but the upstream image has not been rebuilt. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-38754"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-39820
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-39820"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-39821
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-39821"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-39822
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-39822"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-39836
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-39836"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-42499
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-42499"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-42504
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-42504"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56853
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56853"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56858
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56858"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56859
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56859"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56860
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56860"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-56862
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-56862"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-78667
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78667"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-78669
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-78669"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97031
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97031"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97044
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97044"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97048
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97048"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97049
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97049"
+    expired_at: 2027-01-19T00:00:00Z
+
+  - id: CVE-2026-97053
+    purls:
+      - pkg:golang/stdlib@v1.24.6
+    statement: "Justification: Go stdlib flaw in gosu, which only runs once at container start to drop privileges (moby/sys/user plus exec, no network, TLS or HTTP symbols in the binary); upstream postgres image not yet rebuilt with a patched Go toolchain. Owner: Miguel Lozano https://avd.aquasec.com/nvd/cve-2026-97053"
+    expired_at: 2027-01-19T00:00:00Z
