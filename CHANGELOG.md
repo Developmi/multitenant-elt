@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Deployment pins**: The production compose file, the nightly unit and the deployment docs now point to the signed `v2.2.3` image (signature and SBOM attestation verified).
+
 ## [2.2.3] - 2026-12-22
 
 ### Fixed
