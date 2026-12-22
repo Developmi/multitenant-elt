@@ -65,6 +65,7 @@ COPY --chmod=755 scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.s
 ENV \
     PATH="/app/.venv/bin:${PATH}" \
     PYTHONUNBUFFERED=1 \
+    DLT_USE_JSON=simplejson \
     UV_DISABLE=1
 
 # OCI labels (org.opencontainers.image). Values come from the ARGs above:
