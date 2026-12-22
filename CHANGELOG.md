@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Accepted upstream findings until 2027-01-19**: 32 CVEs in the `postgres:16-alpine` (`gosu` built with Go 1.24.6, `busybox`) and Metabase (`busybox`) compose images, with no patched upstream rebuild yet. Each exception records why the vulnerable code is unreachable, including `CVE-2025-68121` (no `crypto/tls` usage in `gosu`).
 
+- **Debian exceptions extended to 2027-01-19**: 11 unfixed Debian 13.8 findings in `python:3.12-slim` remain without a patched package; the two OpenSSL entries (`CVE-2026-107494`, `CVE-2026-124709`) no longer match the image and were removed.
+
 ### Changed
 
 - **Dependencies**: `dbt-postgres` and `requests` are now exact pins, matching the locked versions.
