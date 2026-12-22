@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Dependencies**: `dbt-postgres` and `requests` are now exact pins, matching the locked versions.
+- **Deployment pins**: The production compose file and the nightly unit now use the signed `v2.2.2` image (signature verified against the build workflow identity); `postgres:16-alpine` and Metabase (`v0.65.10`) moved to newer digests that remove the fixable Alpine findings.
 
 ## [2.2.2] - 2026-12-20
 

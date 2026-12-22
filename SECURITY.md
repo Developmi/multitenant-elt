@@ -18,7 +18,7 @@ The project enforces proactive supply chain security with Trivy, Syft, and Cosig
 | **CVE-2026-136270** | Debian 13.8 `libc6` / `libc-bin` | Mitigated | Resolved by bumping `python:3.12-slim` digest (`sha256:d3483490...`) in [Dockerfile](Dockerfile). |
 | **CVE-2026-150246** | Debian 13.8 `login.defs` / `passwd` | Mitigated | Resolved by bumping `python:3.12-slim` digest (`sha256:d3483490...`) in [Dockerfile](Dockerfile). |
 | **CVE-2026-109518** | Debian 13.7 `apt` / `libapt-pkg7.0` | Mitigated (historical) | Resolved by rebasing `python:3.12-slim` to Debian 13.8. |
-| **CVE-2026-27464** | Metabase `< 0.57.13` | Mitigated | Image pinned by multi-arch OCI SHA256 digest to `v0.65.8` in [services/metabase/compose.yaml](services/metabase/compose.yaml). |
+| **CVE-2026-27464** | Metabase `< 0.57.13` | Mitigated | Image pinned by multi-arch OCI SHA256 digest to `v0.65.10` in [services/metabase/compose.yaml](services/metabase/compose.yaml). |
 | **GHSA-6q48-6c7w-9gw2** | `certifi` | Mitigated | Upgraded to `>= 2026.10.23` in `uv.lock`. |
 | **CVE-2026-114145** | `gitpython` | Mitigated | Upgraded to `>= 3.2.1` in `uv.lock`. |
 | **CVE-2026-114613** | `msgpack` | Mitigated | Upgraded to `>= 1.2.4` in `uv.lock`. |
